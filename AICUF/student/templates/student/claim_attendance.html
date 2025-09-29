@@ -1,0 +1,192 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AICUF</title>
+  <link rel="stylesheet" href="{%static 'student/css/claim_attendance.css' %}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="background"></div>
+  <header class="header">
+    <div class="logo">
+      <a href="#">
+        <img src="{% static 'level0/images_homepage/Main_AICUF_LOGO.png' %}" alt="AICUF Logo" />
+      </a>
+    </div>
+    <div class="alogo">
+      <a href="https://www.sju.edu.in">
+        <img src="https://www.sju.edu.in/images/logo.webp" alt="SJU Logo">
+      </a>
+    </div>
+    <nav>
+     
+      <p><b>ALL INDIAN CATHOLIC UNIVERSITY FEDERATION</b></p>
+    </nav>
+    <div class="hamburger" id="hamburger">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <div class="menu" id="menu">
+     
+        </div>
+      </div>
+    </div>
+  </header>
+ 
+
+  <div class="main">
+    <div class="hamburger-sidebar" onclick="toggleSidebar()">&#9776;</div>
+    <div class="side_options" id="sidebar">
+      <nav class="options">
+        <div class="option" >
+          <a href="{% url 'student_profile' %}" >PROFILE</a>
+        </div>
+        <div class="option"><a href="{% url 'student_event_history' %}" >EVENTS PARTICIPATED</a></div>
+        <div class="option" >
+          <a href="{% url 'claim_attendance' %}" >CLAIM ATTENDANCE</a>
+        </div>
+        <div class="option" >
+          <a href="{% url 'student_logout' %}" >LOGOUT</a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="content">
+      <div class="container">
+        <h2>Claim Attendance</h2>
+
+        <!-- {% if messages %}
+        <div class="messages">
+          {% for message in messages %}
+          <div class="{{ message.tags }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+        {% endif %} -->
+
+
+        <form method="POST" action="{% url 'claim_attendance' %}" onsubmit="updateSessions()">
+          {% csrf_token %}
+
+          <div class="leave">
+            <h3>Leave On:</h3>
+            <label for="from_date">From date:</label>
+            <input type="date" id="from_date" name="from_date" placeholder="from" required />
+
+            <label for="to_date">To Date:</label>
+            <input type="date" id="to_date" name="to_date" placeholder="to" required />
+
+            <label for="event_name">Enter event name:</label>
+            <input type="text" id="event_name" name="event_name" placeholder="Event Name" required />
+          </div>
+
+          <div class="session">
+            <h3>Session missed:</h3>
+            <input type="hidden" id="sessions_missed" name="sessions_missed">
+
+            <div class="hours">
+              <div class="hr_item">
+                <label for="1hr">1st Hour</label>
+                <input type="checkbox" id="1hr" name="1hr" />
+              </div>
+
+              <div class="hr_item">
+                <label for="2hr">2nd Hour</label>
+                <input type="checkbox" id="2hr" name="2hr" />
+              </div>
+
+              <div class="hr_item">
+                <label for="3hr">3rd Hour</label>
+                <input type="checkbox" id="3hr" name="3hr" />
+              </div>
+
+              <div class="hr_item">
+                <label for="4hr">4th Hour</label>
+                <input type="checkbox" id="4hr" name="4hr" />
+              </div>
+
+              <div class="hr_item">
+                <label for="5hr">5th Hour</label>
+                <input type="checkbox" id="5hr" name="5hr" />
+              </div>
+
+              <div class="hr_item">
+                <label for="6hr">6th Hour</label>
+                <input type="checkbox" id="6hr" name="6hr" />
+              </div>
+
+              <div class="hr_item">
+                <label for="7hr">7th Hour</label>
+                <input type="checkbox" id="7hr" name="7hr" />
+              </div>
+
+              <div class="hr_item">
+                <label for="8hr">8th Hour</label>
+                <input type="checkbox" id="8hr" name="8hr" />
+              </div>
+
+              <div class="hr_item">
+                <label for="9hr">9th Hour</label>
+                <input type="checkbox" id="9hr" name="9hr" />
+              </div>
+
+              <div class="hr_item">
+                <label for="10hr">10th Hour</label>
+                <input type="checkbox" id="10hr" name="10hr" />
+              </div>
+
+              <div class="hr_item">
+                <label for="11hr">11th Hour</label>
+                <input type="checkbox" id="11hr" name="11hr" />
+              </div>
+
+              <div class="hr_item">
+                <label for="12hr">12th Hour</label>
+                <input type="checkbox" id="12hr" name="12hr" />
+              </div>
+
+              <div class="hr_item">
+                <label for="13hr">13th Hour</label>
+                <input type="checkbox" id="13hr" name="13hr" />
+              </div>
+
+              <div class="hr_item">
+                <label for="14hr">14th Hour</label>
+                <input type="checkbox" id="14hr" name="14hr" />
+              </div>
+
+              <div class="hr_item">
+                <label for="15hr">15th Hour</label>
+                <input type="checkbox" id="15hr" name="15hr" />
+              </div>
+            </div>
+          </div>
+
+          <div class="description">
+            <h3>Leave Description:</h3>
+            <label for="describe"></label>
+            <textarea name="description" id="describe" rows="5" cols="50" placeholder="Enter reason here...."
+              required></textarea>
+          </div>
+
+          <button  id="submit" type="submit">Submit</button>
+          <button  id="loadRequestsBtn" data-url="{% url 'claim_attendance' %}">Load Requests</button>
+        <div id="requestsContainer"></div>
+        </form>
+          
+        
+      </div>
+    </div>
+  </div>
+  </div>
+  <script src="{% static 'student/js/claim_attendance.js' %}"></script>
+</body>
+
+</html>

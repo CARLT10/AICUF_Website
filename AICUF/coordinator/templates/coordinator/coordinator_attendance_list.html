@@ -1,0 +1,121 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AICUF</title>
+    <link rel="stylesheet" href="{% static 'coordinator/css/coordinator_attendance_list.css' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet" />
+</head>
+
+
+<body>
+    <div class="background"></div>
+    <header class="header" style="padding-left: 10px;">
+        <div class="logo">
+            <a href="#">
+                <img src="https://aicuf.in/assets/images/aicuf.png" alt="AICUF Logo">
+            </a>
+        </div>
+        <div class="alogo">
+            <a href="https://www.sju.edu.in">
+                <img src="https://www.sju.edu.in/images/logo.webp" alt="SJU Logo">
+            </a>
+        </div>
+        <nav>
+            <p><b>ALL INDIAN CATHOLIC UNIVERSITY FEDERATION</b></p>
+
+        </nav>
+        <div class="hamburger" id="hamburger">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </header>  
+
+
+    <div class="main">
+        <div class="hamburger-sidebar" onclick="toggleSidebar()">&#9776;</div>
+        <div class="side_options" id="sidebar">
+          <nav class="options">
+           
+            <div class="option">
+              <a href="{% url 'coordinator_eventreportlist' %}">VIEW EVENT REPORT</a>
+            </div>
+            <div class="option">
+                <a href="{% url 'coordinator_report_template' %}">VIEW SJU NEWSLETTER FORMAT</a>
+              </div>
+              <div class="option">
+                <a href="{% url 'coordinator_student_list' %}">VIEW STUDENTS LIST</a>
+              </div>
+            <div class="option">
+              <a href="{% url 'coordinator_eventbudgetlist' %}" >VIEW EVENT BUDGET</a>
+            </div>
+            <div class="option">
+              <a href="{% url 'coordinator_monthlybudget' %}" >VIEW MONTHLY BUDGET</a>
+            </div>
+            <div class="option">
+                <a href="{% url 'coordinator_attendance_list' %}">ATTENDANCE RECORD</a>
+            </div>
+          </nav>
+        </div>
+        <div class="content">
+            <div class="container">
+                <a href="{% url 'coordinator_homepage' %}" class="back-link"> ← Back to Homepage</a>
+    
+                <h1>Attendance Records</h1>
+    
+                <!-- ✅ Search Form -->
+                <form method="GET" action="{% url 'coordinator_attendance_list' %}" class="search-form">
+                    <input
+                        type="text"
+                        name="q"
+                        placeholder="Search by Event Name or Date (YYYY-MM-DD)"
+                        value="{{ search_query }}"
+                    />
+                    <button type="submit">Search</button>
+                    <a href="{% url 'coordinator_attendance_list' %}" class="load-all-btn">Load All</a>
+                </form>
+    
+        
+                  {% for event in events %}
+                  <div class="event-box">
+                    <h2>{{ event.event_name }}</h2>
+                    <p><strong>Date:</strong> {{ event.event_date }}</p>
+                    <p><strong>Place:</strong> {{ event.event_place }}</p>
+        
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Register Number</th>
+                          <th>Name</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {% for attendee in event.attendees.all %}
+                        <tr>
+                          <td>{{ attendee.register_number }}</td>
+                          <td>{{ attendee.name }}</td>
+                        </tr>
+                        {% endfor %}
+                      </tbody>
+                    </table>
+                  </div>
+                  {% empty %}
+                  <p>No attendance records found.</p>
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+        
+    <script src="{% static 'coordinator/js/attendance_list.js' %}"></script>
+</body>
+
+
+</html>

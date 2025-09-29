@@ -1,0 +1,536 @@
+body {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    margin: 0;
+    background-color: #f0f0f0;
+    /* Fallback color if the image fails to load */
+    overflow-x: hidden;
+}
+
+
+/* background img */
+.background {
+    position: fixed;
+    /* Use absolute instead of fixed for better compatibility */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://shorturl.at/qurOk');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    /* Optional: Keeps the background fixed while scrolling */
+    z-index: -1;
+    opacity: 0.75;
+    /* Adjust opacity as needed */
+
+
+}
+
+
+/* main header */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    background-color: var(--header-bg, rgba(255, 255, 255, 0.8));
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    color: var(--header-text, #333);
+}
+
+
+.header a {
+    color: var(--header-text, #333);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+
+.header a:hover {
+    color: #007BFF;
+}
+
+
+.header a:focus {
+    outline: 2px solid #007BFF;
+}
+
+
+
+
+
+
+/* logo */
+.logo img {
+    max-width: 100px;
+    height: auto;
+}
+
+
+.alogo img {
+    max-width: 200px;
+    height: auto;
+}
+
+
+
+
+/* full screen content of home,about,contact ,login button */
+nav {
+    display: flex;
+    gap: 15px;
+    font-size: 30px;
+}
+
+
+
+
+nav a {
+    text-decoration: none;
+    color: rgb(107, 21, 21);
+    font-weight: 800;
+    padding: 5px 10px;
+    transition: color 0.3s ease;
+}
+
+
+
+
+nav a:hover {
+    color: #572110;
+}
+
+
+/* Base Styles */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+
+nav a {
+    text-decoration: none;
+    color: black;
+    padding: 10px 15px;
+    font-size: 16px;
+}
+
+
+/* Dropdown Button */
+.dropbtn {
+    background-color: #5d1320c8;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 15px;
+    font-size: 12.5px;
+    border: none;
+    cursor: pointer;
+}
+
+
+/* Dropdown Content (Hidden by Default) */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: white;
+    min-width: 200px;
+    /* Increased width */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+    border-radius: 5px;
+    padding: 10px 0;
+    /* Added padding */
+}
+
+
+.dropdown-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 14px;
+    /* Increased font size */
+    white-space: nowrap;
+    /* Prevent text wrapping */
+}
+
+
+.dropdown-content a:hover {
+    background-color: #f1f1f1;
+}
+
+
+/* Show Dropdown on Hover (Desktop) */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+
+/* Responsive Design for Smaller Screens */
+@media (max-width: 768px) {
+    .dropdown-content {
+        position: static;
+        width: 100%;
+        box-shadow: none;
+    }
+
+
+    .dropdown-content a {
+        padding: 10px 20px;
+        /* Increased padding for mobile */
+    }
+}
+
+
+/* when responsive  */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 4px;
+}
+
+
+
+
+.hamburger div {
+    width: 25px;
+    height: 3px;
+    background-color: black;
+    transition: background-color 0.3s;
+}
+
+
+
+
+.hamburger.active div {
+    background-color: #572110;
+}
+
+
+/* it works for the hamburger alignment portion*/
+.menu {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 10px;
+    position: absolute;
+    top: 60px;
+    right: 10px;
+    z-index: 10;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+
+
+
+.menu a {
+    text-decoration: none;
+    color: black;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+
+
+
+.menu a:hover {
+    background-color: #f1f1f1;
+}
+
+
+
+
+.info {
+    background-color: #000;
+    color: beige;
+    padding: 10px;
+    text-align: center;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+
+
+
+/* Login page container */
+.container {
+    background-color: #ffffff;
+    padding: 20px 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 300px;
+    width: 100%;
+
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100sp;
+    /* Ensures it fits within the viewport */
+    overflow: hidden;
+
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    /* Responsive width */
+    max-width: 350px;
+    /* Maximum width */
+    background: rgba(255, 255, 255, 0.601);
+    /* Semi-transparent background */
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+
+
+}
+
+
+/* style inside container  */
+h2 {
+    margin-bottom: 20px;
+    color: #050505;
+}
+
+
+.form-group {
+    margin-bottom: 12px;
+    text-align: left;
+}
+
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    margin-left: 3%;
+}
+
+
+input,
+select {
+    width: 95%;
+    padding: 10px;
+    margin: 5px 0 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+
+button {
+    background-color: #5d1320c8;
+    color: white;
+    border: none;
+    gap: 10px;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    margin-bottom: 8px;
+
+
+}
+
+
+button:hover {
+    background-color: #50e750;
+
+
+}
+
+
+/* Auth links styling */
+.auth-links {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    width: 100%;
+}
+
+
+.text-link {
+    color: #5d1320c8;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+
+.text-link:hover {
+    color: #277b27;
+    text-decoration: underline;
+}
+
+
+
+
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+    }
+
+
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+
+
+
+.announcements-container:hover .announcements-scroller {
+    animation-play-state: paused;
+}
+
+
+
+
+@media (max-width: 768px) {
+    nav {
+        display: none;
+    }
+
+
+
+
+    .hamburger {
+        display: flex;
+    }
+
+
+
+
+    .menu {
+        display: none;
+    }
+
+
+
+
+    .menu.show {
+        display: flex;
+    }
+}
+
+
+.attendance-container {
+    width: 50%;
+    background: #ffffffa1;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    margin: 50px auto;
+}
+
+
+/* Form Title */
+h2 {
+    text-align: center;
+    font-size: 33px;
+    color: #333;
+}
+
+
+/* Input Fields */
+input[type="text"], input[type="date"] {
+    width: 88%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    margin-left: 3%;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+
+/* Table Styling */
+table {
+    width: 91%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    margin-left: 3%;
+}
+
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+
+th {
+    background-color: #007bff;
+    color: white;
+}
+
+
+/* Buttons */
+button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+
+/* Add Row Button */
+.add-row-btn {
+    background-color: #007bff;
+    color: white;
+}
+
+
+.add-row-btn:hover {
+    background-color: #0056b3;
+}
+
+
+/* Save Attendance Button */
+.save-btn {
+    background-color: #28a745;
+    color: white;
+}
+
+
+.save-btn:hover {
+    background-color: #1e7e34;
+}
+
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .attendance-container {
+        width: 90%;
+    }
+
+
+    input[type="text"], input[type="date"] {
+        font-size: 14px;
+    }
+
+
+    table {
+        font-size: 14px;
+    }
+}

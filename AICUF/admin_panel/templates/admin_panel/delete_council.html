@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head><title>Delete</title></head>
+<body>
+    <h2>Are you sure you want to delete {{ member.name }}?</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Confirm Delete</button>
+        <a href="{% url 'manage_council' %}">Cancel</a>
+    </form>
+</body>
+</html>

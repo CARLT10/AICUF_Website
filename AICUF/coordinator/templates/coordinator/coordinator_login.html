@@ -1,0 +1,130 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AICUF</title>
+    <link
+      rel="stylesheet"
+      href="{% static 'coordinator/css/coordinator_login.css' %}"
+    />
+  </head>
+
+  <body>
+    <div class="background"></div>
+    <header class="header" style="padding-left: 10px">
+      <div class="logo">
+        <a href="#">
+          <img   
+            src="{% static 'level0/images_homepage/Main_AICUF_LOGO.png' %}"
+            alt="AICUF Logo"
+          />
+        </a>
+      </div>
+      <div class="alogo">
+        <a href="https://www.sju.edu.in">
+          <img src="https://www.sju.edu.in/images/logo.webp" alt="SJU Logo" />
+        </a>
+      </div>
+      <nav>
+        <a
+          href="{% url 'dashboard' %}"
+          onclick="navigateTo('level0/dashboard.html')"
+          >HOME</a
+        >
+        <a
+          href="{% url 'aboutpage' %}"
+          onclick="navigateTo('level0/aboutpage.html')"
+          >ABOUT</a
+        >
+        <div class="dropdown">
+          <button class="dropbtn">LOGIN</button>
+          <div class="dropdown-content">
+            <a href="{% url 'student_login' %}">Student Login</a>
+            <a href="{% url 'councillogin' %}">Council Login</a>
+            <a href="{% url 'coordinator_login' %}">Coordinator Login</a>
+            <a href="{% url 'admin_login' %}">Admin Login</a>
+          </div>
+        </div>
+        <a href="{% url 'contact' %}">CONTACT</a>
+        <!-- <p><b>ALL INDIAN CATHOLIC UNIVERSITY FEDERATION</b></p> -->
+      </nav>
+      <div class="hamburger" id="hamburger">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+      <div class="menu" id="menu">
+        <a href="{% url 'dashboard' %}" onclick="navigateTo('level0/dashboard.html')">HOME</a>
+        <a href="{% url 'aboutpage' %}" onclick="navigateTo('level0/aboutpage.html')">ABOUT</a>
+        <a href="{% url 'contact' %}">CONTACT</a>
+        <div class="dropdown">
+          <button class="dropbtn">LOGIN</button>
+          <div class="dropdown-content">
+            <a href="{% url 'student_login' %}">Student Login</a>
+            <a href="{% url 'councillogin' %}">Council Login</a>
+            <a href="{% url 'coordinator_login' %}">Coordinator Login</a>
+            <a href="{% url 'admin_login' %}">Admin Login</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- <div class="info">
+        <h3>Announcements:</h3>
+        <div class="announcements-container">
+            <div class="announcements-scroller">
+                <span>Recent Notice 1 - Important information about upcoming events.</span>
+                <span>Recent Notice 2 - Registration for workshops is now open.</span>
+                <span>Recent Notice 3 - Check out the latest news on our website.</span>
+            </div>
+        </div>
+    </div> -->
+    <div class="container">
+      <h2>Co-Ordinator Login</h2>
+      <form id="loginForm" method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+          <label for="username">Username:</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter your username"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="password">Password:</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+          />
+        </div>
+        <button type="submit">Login</button>
+      </form>
+      <!-- {% if messages %}
+        {% for message in messages %}
+        <p>{{ message }}</p>
+        {% endfor %}
+        {% endif %} -->
+    </div>
+    <script src="{% static 'council/js/coordinator_login.js' %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    {% if messages %}
+    {% for message in messages %}
+    <script>
+        Swal.fire({
+            icon: '{{ message.tags }}' === 'success' ? 'success' : 'error',
+            title: '{{ message.tags|title }}',
+            text: "{{ message|escapejs }}",
+            confirmButtonColor: '#ff5722'
+        });
+    </script>
+    {% endfor %}
+{% endif %}
+  </body>
+</html>

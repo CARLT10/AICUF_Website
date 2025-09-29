@@ -1,0 +1,208 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'coordinator/css/coordinator_student_list.css' %}">
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet" />
+    <title>AICUF</title>
+</head>
+<body>
+
+    <div class="background"></div>
+    <header class="header">
+        <div class="logo">
+            <a href="#">
+                <img src="{% static 'level0/images_homepage/Main_AICUF_LOGO.png' %}" alt="AICUF Logo" />            </a>
+        </div>
+        <div class="alogo">
+            <a href="https://www.sju.edu.in">
+                <img src="https://www.sju.edu.in/images/logo.webp" alt="SJU Logo">
+            </a>
+        </div>
+        <nav>
+            <!-- <a href="#">HOME</a>
+            <a href="#">ABOUT</a>
+            <div class="dropdown">
+                <button class="dropbtn">LOGIN</button>
+                <div class="dropdown-content">
+                    <a href="#section1">Student Login</a>
+                    <a href="#section2">Council Login</a>
+                    <a href="#section3">Coordinator Login</a>
+                    <a href="#section4">Admin Login</a>
+                </div>
+            </div>
+            <a href="#">CONTACT</a> -->
+            <p><b>ALL INDIAN CATHOLIC UNIVERSITY FEDERATION</b></p>
+        </nav>
+        <div class="hamburger" id="hamburger">
+            <div></div>
+            <div></div>
+            <div></div>         
+        </div>
+        <div class="menu" id="menu">
+            <!-- <a href="#">HOME</a>
+            <a href="#">ABOUT</a>
+            <a href="#">OBJECTIVES</a>
+            <div class="dropdown">
+                <button class="dropbtn">LOGIN</button>
+                <div class="dropdown-content">
+                    <a href="#section1">Student Login</a>
+                    <a href="#section2">Council Login</a>
+                    <a href="#section3">Coordinator Login</a>
+                    <a href="#section4">Admin Login</a>
+                </div>
+            </div> -->
+        </div>
+    </header>
+
+    <!-- <div class="main">
+        <div class="side_options"> 
+            <nav class="options"> 
+                <div class="option"> 
+                    <a href="{% url 'coordinator_eventreportlist' %}"> VIEW EVENT REPORT</a>
+                </div>
+                <div class="option"> 
+                    <a href="{% url 'coordinator_report_template' %}"> VIEW REPORT TEMPLATE</a>
+                </div>
+                <div class="option"> 
+                    <a href="{% url 'coordinator_student_list' %}">STUDENT DETAILS</a>
+                </div>
+                <div class="option">
+                    <a href="{% url 'coordinator_eventbudgetlist' %}" >EVENT BUDGET LIST</a>
+                </div>
+                <div class="option">
+                    <a href="{% url 'coordinator_monthlybudget' %}">MONTHLY BUDGET LIST</a>
+                </div>
+                <div class="option">
+                    <a href="{% url 'coordinator_attendance_list' %}">ATTENDANCE RECORD</a>
+                </div>
+            </nav>
+        </div> -->
+
+
+
+
+
+
+
+
+
+
+
+<div class="container">
+    <a href="{% url 'coordinator_homepage' %}" class="back-link"> ← Back to Homepage</a>
+
+    <h1>AICUF STUDENTS LIST</h1>
+   
+    <form id="search-form" method="GET">
+        <input type="text" id="search-input" name="search" placeholder="Search by Register No, Name, or Department" value="{{ search_query }}">
+        <button type="submit">Search</button>
+        <button type="button" id="all-students-btn">All Students</button>
+    </form>
+   
+    <table>
+        <thead>
+            <tr>
+                <th>Register Number</th>
+                <th>Full Name</th>
+                <th>Phone Number</th>
+                <th>Email</th>
+                <th>Date of Birth</th>
+                <th>Course</th>
+                <th>Department</th>
+                <th>Shift</th>
+                <th>Profile Picture</th>
+                <th>Declarlation</th>
+            </tr>
+        </thead>
+        <tbody id="student-table">
+            {% for student in students %}
+            <tr>
+                <td>{{ student.register_number.register_number }}</td>
+                <td>{{ student.fullName }}</td>
+                <td>{{ student.phoneNumber }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.date_of_birth }}</td>
+                <td>{{ student.course }}</td>
+                <td>{{ student.department }}</td>
+                <td>{{ student.shifts }}</td>
+                <td>
+                    {% if student.profile_picture %}
+                        <img src="{{ student.profile_picture.url }}" alt="Profile Picture" >
+                    {% else %}
+                        No Image
+                    {% endif %}
+                </td>
+                <td>
+                    {% if student.declaration_form %}
+                        <a href="{{ student.declaration_form.url }}" target="_blank" >View Declarlation</a>
+                    {% else %}
+                        No Image
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="9">No students found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+   
+    <script>
+        document.getElementById("all-students-btn").addEventListener("click", function() {
+            window.location.href = window.location.pathname; // Reload the page to show all students
+        });
+   
+        document.getElementById("search-form").addEventListener("submit", function(event) {
+            event.preventDefault(); // Prevent default reload
+            const searchQuery = document.getElementById("search-input").value.trim();
+   
+            if (searchQuery !== "") {
+                window.location.href = window.location.pathname + "?search=" + encodeURIComponent(searchQuery);
+            }
+        });
+
+
+
+
+        const dropdownButton = document.querySelector('.dropbtn');
+    const hamburger = document.getElementById('hamburger');
+    const menu = document.getElementById('menu');
+
+
+    dropdownButton.addEventListener('click', (e) => {
+        e.target.nextElementSibling.classList.toggle('show');
+    });
+
+
+    hamburger.addEventListener('click', () => {
+        menu.classList.toggle('show');
+        hamburger.classList.toggle('active');
+    });
+
+
+    window.addEventListener('click', (e) => {
+        if (!e.target.closest('.dropdown')) {
+            document.querySelectorAll('.dropdown-content').forEach(dropdown => {
+                dropdown.classList.remove('show');
+            });
+        }
+    });
+
+    
+function toggleSidebar() {
+document.getElementById("sidebar").classList.toggle("show");
+}
+    </script>
+   
+</body>
+</html>  

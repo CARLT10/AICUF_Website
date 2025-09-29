@@ -1,0 +1,155 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration Page</title>
+    <link
+      rel="stylesheet"
+      href="{% static 'student/css/registration_page.css' %}"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="background"></div>
+    <header class="header">
+      <div class="logo">
+        <a href="#">
+          <img
+          src="{% static 'level0/images_homepage/Main_AICUF_LOGO.png' %}"
+            alt="AICUF Logo"
+          />
+        </a>
+      </div>
+      <div class="alogo">
+        <a href="https://www.sju.edu.in">
+          <img src="https://www.sju.edu.in/images/logo.webp" alt="SJU Logo" />
+        </a>
+      </div>
+      <nav>
+        <!-- <a href="#">HOME</a>
+        <a href="#" onclick="navigateTo('/About/aboutpage.html')">ABOUT</a>
+        <div class="dropdown">
+          <button class="dropbtn">LOGIN</button>
+          <div class="dropdown-content">
+            <a href="#section1" onclick="navigateTo('./student_login.html')"
+              >Student Login</a
+            >
+            <a href="#section2">Council Login</a>
+            <a href="#section3">Coordinator Login</a>
+            <a href="#section4">Admin Login</a>
+          </div>
+        </div>
+        <a href="#" onclick="navigateTo('/contact.html')">CONTACT</a> -->
+        <p><b>ALL INDIAN CATHOLIC UNIVERSITY FEDERATION</b></p>
+
+      </nav>
+      <div class="hamburger" id="hamburger">
+        <div></div>
+        <div></div>
+        <div></div>   
+      </div>
+      <div class="menu" id="menu">
+        <!-- <a href="#">HOME</a>
+        <a href="#" onclick="navigateTo('/About/aboutpage.html')">ABOUT</a>
+        <a href="#">OBJECTIVES</a>
+        <div class="dropdown">
+          <button class="dropbtn">LOGIN</button>
+          <div class="dropdown-content">
+            <a href="#section1" onclick="navigateTo('./student_login.html')"
+              >Student Login</a
+            >
+            <a href="#section2">Council Login</a>
+            <a href="#section3">Coordinator Login</a>
+            <a href="#section4">Admin Login</a> -->
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- <div class="info">
+        <h3>Announcements:</h3>
+        <div class="announcements-container">
+            <div class="announcements-scroller">
+                <span>Recent Notice 1 - Important information about upcoming events.</span>
+                <span>Recent Notice 2 - Registration for workshops is now open.</span>
+                <span>Recent Notice 3 - Check out the latest news on our website.</span>
+            </div>
+        </div>
+    </div> -->
+    <!-- <div class="main"> -->
+
+    <!-- Display Alert Box -->
+    <form
+      id="registration-form"
+      action="{% url 'registration_page' %}"
+      method="POST"
+    >
+      {% csrf_token %}
+      <!-- Add this line -->
+      <div class="container">
+        <h2>Registration Form</h2>
+        <div class="formgroup">
+          <label for="registernumber">Enter Register number:</label>
+          <input
+            type="text"
+            id="registernumber"
+            name="register_number"
+            placeholder="Register number"
+            required
+          />
+          <span id="error-message" style="color: red; display: none"
+            >Alphabets must be in uppercase.</span
+          >
+        </div>
+
+        <div class="formgroup">
+          <label for="password">Enter Password:</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Password"
+            required
+          />
+          <div class="show-password-container">
+            <input type="checkbox" id="showPassword" onclick="togglePasswordVisibility()" />
+            <label for="showPassword" class="show-password-label">Show Password</label>
+        </div>
+          <span id="password-requirements">
+            Password requirements:
+            <ul>
+              <li id="password-length">At least 8 characters long</li>
+              <li id="password-uppercase">At least one uppercase letter</li>
+              <li id="password-lowercase">At least one lowercase letter</li>
+              <li id="password-special-char">At least one special character</li>
+              <li id="password-number">At least one number</li>
+            </ul>
+          </span>
+          <!-- Display error messages from Django -->
+          {% if messages %}
+          <div class="messages">
+            {% for message in messages %}
+            <p class="error-message" style="color: red">{{ message }}</p>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+
+        <button type="submit" id="signup-btn">Sign up</button>
+      </div>
+    </form>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+          console.log("Inline JS is working!");
+      });
+    </script>
+    
+    </div>
+    <script src="{% static 'student/js/registration_page.js' %}"></script>
+    <!-- <script src="{% static 'student/js/registration_page.js' %}?v=3"></script> -->
+  </body>
+</html>

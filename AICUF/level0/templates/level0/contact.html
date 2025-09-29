@@ -1,0 +1,191 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AICUF</title>
+  <link rel="stylesheet" href="{% static 'level0/css/contact.css' %}" />
+  <!-- for social media styling -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'chatbot/css/chatbot.css' %}">
+
+</head>
+
+<body>
+  <div class="background"></div>
+  <header class="header">
+    <div class="logo">
+      <a href="{% url 'dashboard' %}">
+        <img src="{% static 'level0/images_homepage/Main_AICUF_LOGO.png' %}" alt="AICUF Logo" />
+      </a>
+    </div>
+    <div class="alogo">
+      <a href="https://www.sju.edu.in">
+        <img src="https://www.sju.edu.in/images/logo.webp" alt="SJU Logo" />
+      </a>
+    </div>
+    <nav>
+      <a href="{% url 'dashboard' %}">HOME</a>
+      <a href="{% url 'aboutpage' %}">ABOUT</a>
+      <div class="dropdown">
+        <button class="dropbtn">LOGIN</button>
+        <div class="dropdown-content">
+          <a href="{% url 'student_login' %}">Student Login</a>
+          <a href="{% url 'councillogin' %}">Council Login</a>
+          <a href="{% url 'coordinator_login' %}">Coordinator Login</a>
+          <a href="{% url 'admin_login' %}">Admin Login</a>
+        </div>
+      </div>
+      <a href="{% url 'contact' %}">CONTACT</a>
+    </nav>
+    <div class="hamburger" id="hamburger">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <div class="menu" id="menu">
+      <a href="{% url 'dashboard' %}">HOME</a>
+      <a href="{% url 'aboutpage' %}">ABOUT</a>
+      <a href="{% url 'contact' %}">CONTACT</a>
+      <div class="dropdown">
+        <button class="dropbtn">LOGIN</button>
+        <div class="dropdown-content">
+          <a href="{% url 'student_login' %}">Student Login</a>
+          <a href="{% url 'councillogin' %}">Council Login</a>
+          <a href="{% url 'coordinator_login' %}">Coordinator Login</a>
+          <a href="{% url 'admin_login' %}">Admin Login</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="info">
+    <h3>Announcements:</h3>
+    <div class="announcements-container">
+      <div class="announcements-scroller">
+        {% if announcements %}
+        {% for announcement in announcements %}
+        <span>{{ announcement.title }} - {{ announcement.content }}</span>
+        {% endfor %}
+        {% else %}
+        <span>No announcements available.</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+<!-- Floating Chatbot -->
+<div id="chatbot-container">
+  <div id="chat-toggle-btn">💬</div>
+  <div id="chat-popup" style="display: none;">
+    <div id="chat-header">AICUF Chatbot</div>
+    <div id="chat-messages"></div>
+    <div id="chat-input-area">
+      <input type="text" id="chat-input" placeholder="Type your question..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+</div>
+
+
+
+
+<div class="team-container">
+  <h3 class="team_header">Contact Our Team</h3>
+  <div class="team-grid">
+      {% for member in team_members %}
+      <div class="team-box">
+          <img src="{{ member.photo.url }}" alt="{{ member.name }}">
+          <h4>{{ member.name }}</h4>
+          <p>{{ member.role }}</p>
+          <p>Email: <a href="mailto:{{ member.email }}">{{ member.email }}</a></p>
+          {% if member.phone %}<p>📞 {{ member.phone }}</p>{% endif %}
+          {% if member.linkedin %}
+          <p><a href="{{ member.linkedin }}" target="_blank">LinkedIn</a></p>
+          {% endif %}
+      </div>
+      {% endfor %}
+  </div>
+</div>
+
+<div class="feedback_container">
+  <a href="{% url 'feedback' %}" class="feedback-link">✨ Provide your feedback here</a>
+  </div>
+
+
+
+  <div class="location">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d972.0368980754089!2d77.596436!3d12.962406!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae15d9fddb0f15%3A0xdec852132523ceae!2sSt%20Joseph&#39;s%20University!5e0!3m2!1sen!2sin!4v1742410777507!5m2!1sen!2sin"
+      width="600" height="450" style="border: 0" allowfullscreen="" loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+
+
+  
+
+  <div class="contact-footer">
+    <h2>Contact</h2>
+    <p>
+      <strong>Address:</strong> St Josephs University, 36 LalBagh Road,
+      Bengaluru-560027, Karnataka, India
+    </p>
+
+    <p><strong>Phone: 0000000000 &nbsp;&nbsp;&nbsp; Email: aicuf@sju.edu.com </strong></p>
+
+    <!-- social media -->
+    <div class="social-media-icons">
+      <a href="https://www.instagram.com/aicuf_official" target="_blank" class="icon insta" aria-label="Instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://www.facebook.com/aicuf_official" target="_blank" class="icon fb" aria-label="Facebook">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+      <a href="https://twitter.com/aicuf_official" target="_blank" class="icon twitter" aria-label="Twitter">
+        <i class="fab fa-twitter"></i>
+      </a>
+      <a href="https://www.linkedin.com/company/aicuf_official" target="_blank" class="icon linkedin"
+        aria-label="LinkedIn">
+        <i class="fab fa-linkedin-in"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- footer for copyrights -->
+  <footer class="footer">
+    <p>&copy; 2025 AICUF. All Rights Reserved.</p>
+    <p>Designed and Developed with ❤️ by the AICUF Team.</p>
+    <p>
+      All content, images, and materials on this website are the property of AICUF unless otherwise stated.
+      Unauthorized use, reproduction, or distribution of any material without prior permission is strictly prohibited.
+    </p>
+  </footer>
+
+  <script src="{% static 'chatbot/js/chatbot.js' %}"></script>
+
+  <script>
+    const dropdownButton = document.querySelector(".dropbtn");
+    const dropdownContent = document.querySelector(".dropdown-content");
+    const hamburger = document.getElementById("hamburger");
+    const menu = document.getElementById("menu");
+  
+    dropdownButton.addEventListener("click", (e) => {
+      e.stopPropagation(); // Prevent the dropdown from closing immediately
+      dropdownContent.classList.toggle("show");
+    });
+  
+    // Close dropdown if clicked outside
+    window.addEventListener("click", () => {
+      if (dropdownContent.classList.contains("show")) {
+        dropdownContent.classList.remove("show");
+      }
+    });
+  
+    hamburger.addEventListener("click", () => {
+      menu.classList.toggle("show");
+    });
+  </script>
+  
+</body>
+
+</html>

@@ -1,0 +1,123 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+  
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AICUF</title>
+    <link rel="stylesheet" href="{% static 'coordinator/css/coordinator_eventbudgetlist.css' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet" />
+</head>
+
+
+<body>
+    <div class="background"></div>
+    <header class="header" style="padding-left: 10px;">
+        <div class="logo">
+            <a href="#">
+                <img src="{% static 'level0/images_homepage/Main_AICUF_LOGO.png' %}" alt="AICUF Logo" />            </a>
+        </div>
+        <div class="alogo">
+            <a href="https://www.sju.edu.in">
+                <img src="https://www.sju.edu.in/images/logo.webp" alt="SJU Logo">
+            </a>
+        </div>
+        <nav>
+            <p><b>ALL INDIAN CATHOLIC UNIVERSITY FEDERATION</b></p>
+
+        </nav>
+        <div class="hamburger" id="hamburger">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <div class="menu" id="menu">
+        </div>
+            </div>
+        </div>
+    </header>
+
+  
+    <div class="main">
+        <div class="hamburger-sidebar" onclick="toggleSidebar()">&#9776;</div>
+        <div class="side_options" id="sidebar">
+          <nav class="options">
+           
+            <div class="option">
+              <a href="{% url 'coordinator_eventreportlist' %}">VIEW EVENT REPORT</a>
+            </div>
+            <div class="option">
+                <a href="{% url 'coordinator_report_template' %}">VIEW SJU NEWSLETTER FORMAT</a>
+              </div>
+              <div class="option">
+                <a href="{% url 'coordinator_student_list' %}">VIEW STUDENTS LIST</a>
+              </div>
+            <div class="option">
+              <a href="{% url 'coordinator_eventbudgetlist' %}" >VIEW EVENT BUDGET</a>
+            </div>
+            <div class="option">
+              <a href="{% url 'coordinator_monthlybudget' %}" >VIEW MONTHLY BUDGET</a>
+            </div>
+            <div class="option">
+                <a href="{% url 'coordinator_attendance_list' %}">ATTENDANCE RECORD</a>
+            </div>
+          </nav>
+        </div>
+
+    <div class="content">
+        <div class="container">
+            <a href="{% url 'coordinator_homepage' %}" class="back-link"> ← Back to Homepage</a>            <!-- Search Bar -->
+
+            <input type="text" id="searchInput" placeholder="Search by event name..." onkeyup="filterEvents()">
+            <button onclick="resetFilter()">Budget List</button>
+
+
+            <!-- Event Budget List -->
+            <div id="eventList">
+                {% for event in event_budgets %}
+                <div class="event-container">
+                    <h2 class="event-title">{{ event.title }}</h2>
+                    <p><strong>Date:</strong> {{ event.event_date }}</p>
+                    <p><strong>Total Budget:</strong> {{ event.total_amount }}</p>
+
+
+                    <table class="budget-table">
+                        <thead>
+                            <tr>
+                                <th>Item No.</th>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in event.items.all %}
+                            <tr>
+                                <td>{{ item.item_no }}</td>
+                                <td>{{ item.product }}</td>
+                                <td>{{ item.quantity }}</td>
+                                <td>{{ item.amount }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% empty %}
+                <p>No event budgets available.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+
+    </div>
+    <script src="{% static 'council/js/eventbudgetlist.js' %}"></script>
+</body>
+
+
+</html>

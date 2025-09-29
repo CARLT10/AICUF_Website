@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>AICUF</title>
+    <link rel="stylesheet" href="{% static 'student/css/event_history.css' %}">
+</head>
+<body>
+
+    <div class="background"></div>
+    <header class="header">
+        <div class="logo">
+            <a href="#">
+                <img src="{% static 'level0/images_homepage/Main_AICUF_LOGO.png' %}" alt="AICUF Logo" />
+            </a>
+        </div>
+        <div class="alogo">
+            <a href="https://www.sju.edu.in">
+                <img src="https://www.sju.edu.in/images/logo.webp" alt="SJU Logo">
+            </a>
+        </div>
+        <nav>
+            <!-- <a href="#">HOME</a>
+            <a href="#">ABOUT</a>
+            <div class="dropdown">
+                <button class="dropbtn">LOGIN</button>
+                <div class="dropdown-content">
+                    <a href="#section1">Student Login</a>
+                    <a href="#section2">Council Login</a>
+                    <a href="#section3">Coordinator Login</a>
+                    <a href="#section4">Admin Login</a>
+                </div>
+            </div>
+            <a href="#">CONTACT</a> -->
+            <p><b>ALL INDIAN CATHOLIC UNIVERSITY FEDERATION</b></p>
+        </nav>
+        <div class="hamburger" id="hamburger">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <div class="menu" id="menu">
+          
+                </div>
+            </div>
+        </div>
+    </header>
+    
+
+
+    <div class="main">
+        <div class="hamburger-sidebar" onclick="toggleSidebar()">&#9776;</div>
+        <div class="side_options" id="sidebar">
+          <nav class="options">
+            <div class="option">
+              <a href="{% url 'student_profile' %}" >PROFILE</a>
+            </div>
+            <div class="option"><a href="{% url 'student_event_history' %}">
+              EVENTS PARTICIPATED</a>
+            </div>
+            <div class="option">
+              <a href="{% url 'claim_attendance' %}" >CLAIMING ATTENDANCE</a>
+            </div>
+            
+            <div class="option">
+                <a href="{% url 'student_logout' %}" >LOGOUT</a>
+              </div>
+          </nav>
+        </div>
+
+        <div class="box">
+            <h1>My Event History</h1>
+            {% if events %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Event Name</th>
+                            <th>Date</th>
+                            <th>Place</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for event in events %}
+                            <tr>
+                                <td>{{ event.event_name }}</td>
+                                <td>{{ event.event_date }}</td>
+                                <td>{{ event.event_place }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="no-events">You have not participated in any events yet.</p>
+            {% endif %}
+                </div>
+    <script src="{% static 'student/js/event_history.js' %}"></script>
+
+</body>
+</html>

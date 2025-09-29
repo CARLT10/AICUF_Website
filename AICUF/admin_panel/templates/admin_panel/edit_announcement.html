@@ -1,0 +1,112 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Announcement</title>
+    <link rel="stylesheet" href="{% static 'admin_panel/css/announcements.css' %}">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #c2d3e2, #eac0a2);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .edit-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            text-align: left;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        textarea {
+            height: 100px;
+            resize: none;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            margin-top: 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .back-button {
+        display: inline-block;
+        padding: 14px 28px;
+        margin: 20px;
+        background: linear-gradient(135deg, #7689f8, #5c72e8);
+        color: #fff;
+        font-weight: bold;
+        text-decoration: none;
+        font-size: 16px;
+        border-radius: 12px;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        transition: background 0.3s ease, transform 0.2s ease;
+      }
+
+      .back-button:hover {
+        background: linear-gradient(135deg, #5c72e8, #3f59d8);
+        transform: scale(1.05);
+        color: #fff;
+      }
+    </style>
+</head>
+<body>
+    <div class="edit-container">
+        <h2>Edit Announcement</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <label>Title:</label>
+            <input type="text" name="title" value="{{ announcement.title }}" required>
+            
+            <label>Content:</label>
+            <textarea name="content" required>{{ announcement.content }}</textarea>
+            
+            <button type="submit" class="btn btn-success">Update</button>
+        </form>
+        <a href="{% url 'announcement_list' %}" class="back-button"
+    >← Back to Announcements List</a
+  >
+    </div>
+    
+</body>
+</html>

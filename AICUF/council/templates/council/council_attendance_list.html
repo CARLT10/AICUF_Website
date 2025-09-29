@@ -1,0 +1,110 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AICUF</title>
+    <link rel="stylesheet" href="{% static 'council/css/attendance_list.css' %}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div class="background"></div>
+
+    <header class="header" style="padding-left: 10px">
+      <div class="logo">
+        <a href="#">
+          <img src="{% static 'level0/images_homepage/Main_AICUF_LOGO.png' %}" alt="AICUF Logo" />
+        </a>
+      </div>
+      <div class="alogo">
+        <a href="https://www.sju.edu.in">
+          <img src="https://www.sju.edu.in/images/logo.webp" alt="SJU Logo" />
+        </a>
+      </div>
+      <nav>
+        <p><b>ALL INDIAN CATHOLIC UNIVERSITY FEDERATION</b></p>
+      </nav>
+      <div class="hamburger" id="hamburger">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </header>
+
+    <div class="main">
+      <div class="hamburger-sidebar" onclick="toggleSidebar()">&#9776;</div>
+      <div class="side_options" id="sidebar">
+        <nav class="options">
+          <div class="option"><a href="{% url 'eventreport' %}">EVENT REPORT</a></div>
+          <div class="option"><a href="{% url 'eventreportlist' %}">EVENT REPORT LIST</a></div>
+          <div class="option"><a href="{% url 'submit_report' %}">SJU NEWSLETTER FORMAT</a></div>
+          <div class="option"><a href="{% url 'budgetinterface' %}">BUDGET</a></div>
+          <div class="option"><a href="{% url 'attendance' %}">ATTENDANCE MARKING</a></div>
+          <div class="option"><a href="{% url 'attendance_list' %}">ATTENDANCE RECORD</a></div>
+          <div class="option"><a href="{% url 'generate_certificate' %}">GENERATING E-CERTIFICATE</a></div>
+          <div class="option"><a href="{% url 'manage_claims' %}">ATTENDANCE APPROVAL</a></div>
+          <div class="option"><a href="#">LOGOUT</a></div>
+        </nav>
+      </div>
+
+      <div class="content">
+        <div class="container">
+          <a href="{% url 'councilhomepage' %}" class="back-link">
+            ← Back to Council Homepage
+          </a>
+
+          <h1>Attendance Records</h1>
+
+          <!-- ✅ Search Form -->
+          <form method="GET" action="" class="search-form">
+            <input
+              type="text"
+              name="q"
+              placeholder="Search by Event Name or Date (YYYY-MM-DD)"
+              value="{{ search_query }}"
+            />
+            <button type="submit">Search</button>
+            <a href="{% url 'attendance_list' %}" class="load-all-btn">Load All</a>
+
+          </form>
+
+          {% for event in events %}
+          <div class="event-box">
+            <h2>{{ event.event_name }}</h2>
+            <p><strong>Date:</strong> {{ event.event_date }}</p>
+            <p><strong>Place:</strong> {{ event.event_place }}</p>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Register Number</th>
+                  <th>Name</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for attendee in event.attendees.all %}
+                <tr>
+                  <td>{{ attendee.register_number }}</td>
+                  <td>{{ attendee.name }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% empty %}
+          <p>No attendance records found.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <script src="{% static 'council/js/attendance_list.js' %}"></script>
+  </body>
+</html>

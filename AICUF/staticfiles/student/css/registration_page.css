@@ -1,0 +1,394 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+.noto-sans {
+    font-family: "Noto Sans", serif;
+    font-optical-sizing: auto;
+    font-style:normal;
+}
+body, html{
+  height: 100vh;
+  margin: 0;
+  /* display: flex;
+  justify-content: center;
+  align-items: center;*/
+} 
+body {
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  margin: 0;
+  background-color: #f0f0f0;
+  /* Fallback color if the image fails to load */
+  overflow-x: hidden;
+}
+
+/* background img */
+.background {
+  position: fixed;
+  /* Use absolute instead of fixed for better compatibility */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('https://shorturl.at/qurOk');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  /* Optional: Keeps the background fixed while scrolling */
+  z-index: -1;
+  opacity: 0.75;
+  /* Adjust opacity as needed */
+
+}
+
+/* main header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  background-color: var(--header-bg, rgba(255, 255, 255, 0.8));
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  color: var(--header-text, #333);
+}
+
+.header a {
+  color: var(--header-text, #333);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.header a:hover {
+  color: #007BFF;
+}
+
+.header a:focus {
+  outline: 2px solid #007BFF;
+}
+
+
+
+/* logo */
+.logo img {
+  max-width: 100px;
+  height: auto;
+}
+
+.alogo img {
+  max-width: 200px;
+  height: auto;
+}
+
+
+/* full screen content of home,about,contact ,login button */
+nav {
+  display: flex;
+  gap: 15px;
+  font-size: 30px;
+}
+
+
+nav a {
+  text-decoration: none;
+  color: rgb(107, 21, 21);
+  font-weight: 800;
+  padding: 5px 10px;
+  transition: color 0.3s ease;
+}
+
+
+nav a:hover {
+  color: #572110;
+}
+
+/* Base Styles */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: black;
+  padding: 10px 15px;
+  font-size: 16px;
+}
+
+/* Dropdown Button */
+.dropbtn {
+  background-color: #5d1320c8;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 15px;
+  font-size: 12.5px;
+  border: none;
+  cursor: pointer;
+}
+
+/* Dropdown Content (Hidden by Default) */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 200px;
+  /* Increased width */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+  border-radius: 5px;
+  padding: 10px 0;
+  /* Added padding */
+}
+
+.dropdown-content a {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  font-size: 14px;
+  /* Increased font size */
+  white-space: nowrap;
+  /* Prevent text wrapping */
+}
+button{
+  margin-bottom: 8px;
+}
+
+.dropdown-content a:hover {
+  background-color: #f1f1f1;
+}
+
+/* Show Dropdown on Hover (Desktop) */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Responsive Design for Smaller Screens */
+@media (max-width: 768px) {
+  .dropdown-content {
+      position: static;
+      width: 100%;
+      box-shadow: none;
+  }
+
+  .dropdown-content a {
+      padding: 10px 20px;
+      /* Increased padding for mobile */
+  }
+}
+
+/* when responsive  */
+.hamburger {
+  display: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 4px;
+}
+
+
+.hamburger div {
+  width: 25px;
+  height: 3px;
+  background-color: black;
+  transition: background-color 0.3s;
+}
+
+
+.hamburger.active div {
+  background-color: #572110;
+}
+
+/* it works for the hamburger alignment portion*/
+.menu {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 10px;
+  position: absolute;
+  top: 60px;
+  right: 10px;
+  z-index: 10;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+
+.menu a {
+  text-decoration: none;
+  color: black;
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+
+.menu a:hover {
+  background-color: #f1f1f1;
+}
+
+/* Annuncements scrolbportion */
+.info {
+  background-color: #000;
+  color: beige;
+  padding: 10px;
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+
+.announcements-container {
+  width: 100%;
+  overflow: hidden;
+}
+
+
+.announcements-scroller {
+  display: inline-block;
+  padding-left: 100%;
+  animation: marquee 15s linear infinite;
+}
+
+
+.announcements-scroller span {
+  margin-right: 30px;
+  white-space: nowrap;
+}
+
+button:hover {
+  background-color: #50e750;
+
+}
+
+
+@keyframes marquee {
+  0% {
+      transform: translateX(0);
+  }
+
+  100% {
+      transform: translateX(-100%);
+  }
+}
+
+
+.announcements-container:hover .announcements-scroller {
+  animation-play-state: paused;
+}
+
+
+@media (max-width: 768px) {
+  nav {
+      display: none;
+  }
+
+
+  .hamburger {
+      display: flex;
+  }
+
+
+  .menu {
+      display: none;
+  }
+
+
+  .menu.show {
+      display: flex;
+  }
+}
+
+
+
+
+
+
+ #registration-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.container {
+  background-color: rgba(245, 245, 220, 0.493);
+  width: 750px;
+  height: 500px;
+  margin: auto;
+  border-radius: 10px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  padding: 20px; 
+  
+}
+
+.container h2 {
+  text-align: center;
+  font-size: 40px;
+  font-family: noto-sans;
+}
+
+.form-group {
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+label {
+  display: block;
+  margin-bottom: 3px;
+  margin-left: 10px;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+input,
+select {
+  width: 95%;
+  padding: 10px;
+  margin: 5px 0 10px;
+  margin-left: 10px;
+  margin-right: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  background-color: #5d1320c8;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 98%;
+  margin:6px;
+  display:flex;
+  justify-content: center;
+}
+
+button:hover {
+  background-color: #50e750;
+}
+/* styling for capital letter in register number */
+
+.alert {
+  padding: 10px 15px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+.alert-error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border-color: #f5c6cb;
+}
+.alert-success {
+  background-color: #d4edda;
+  color: #155724;
+  border-color: #c3e6cb;
+}
+

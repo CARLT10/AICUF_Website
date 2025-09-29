@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Report - Admin</title>
+    <style>
+        body {
+          font-family: "Poppins", sans-serif;
+          background: linear-gradient(135deg, #c2d3e2, #eac0a2);
+          margin: 0;
+          padding: 40px 0;
+          display: flex;
+          justify-content: center;
+          min-height: 100vh;
+          overflow-y: auto;
+        }
+      
+        .content {
+          background: rgba(255, 255, 255, 0.9);
+          padding: 30px;
+          border-radius: 15px;
+          box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.1);
+          width: 95%;
+          max-width: 1000px;
+        }
+      
+        h2 {
+          color: #333;
+          margin-bottom: 30px;
+          font-size: 24px;
+          text-align: center;
+        }
+      
+        form {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          gap: 40px; /* <-- Added gap between columns */
+        }
+      
+        .form-column {
+          flex: 1;
+          min-width: 300px;
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+          padding: 15px;
+          background: #f9f9f9;
+          border-radius: 10px;
+          box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.05);
+        }
+      
+        label {
+          font-weight: 600;
+          margin-bottom: 5px;
+          text-align: left;
+          display: block;
+          color: #444;
+        }
+      
+        input,
+        textarea,
+        select {
+          width: 100%;
+          padding: 10px 12px;
+          border: 1px solid #ccc;
+          border-radius: 6px;
+          font-size: 14px;
+          background-color: #fff;
+          transition: border 0.3s ease;
+        }
+      
+        input:focus,
+        textarea:focus,
+        select:focus {
+          border-color: #007bff;
+          outline: none;
+        }
+      
+        .form-group {
+          display: flex;
+          flex-direction: column;
+        }
+      
+        .form-actions {
+          width: 100%;
+          text-align: center;
+          margin-top: 30px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 15px;
+        }
+      
+        button {
+          padding: 12px 24px;
+          background: #007bff;
+          color: white;
+          border: none;
+          border-radius: 8px;
+          cursor: pointer;
+          font-size: 15px;
+          transition: background 0.3s;
+        }
+      
+        button:hover {
+          background: #0056b3;
+        }
+      
+        a {
+          display: inline-block;
+          padding: 10px 18px;
+          text-decoration: none;
+          color: #007bff;
+          border: 1px solid #007bff;
+          border-radius: 6px;
+          transition: 0.3s;
+          font-size: 14px;
+          text-align: center;
+        }
+      
+        a:hover {
+          background: #007bff;
+          color: white;
+        }
+      
+        .back-button {
+          display: inline-block;
+          padding: 14px 28px;
+          background: linear-gradient(135deg, #7689f8, #5c72e8);
+          color: #fff;
+          font-weight: bold;
+          text-decoration: none;
+          font-size: 16px;
+          border-radius: 12px;
+          box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+          transition: background 0.3s ease, transform 0.2s ease;
+        }
+      
+        .back-button:hover {
+          background: linear-gradient(135deg, #5c72e8, #3f59d8);
+          transform: scale(1.05);
+          color: #fff;
+        }
+      
+        @media (max-width: 768px) {
+          form {
+            flex-direction: column;
+          }
+      
+          .form-column {
+            width: 100%;
+          }
+        }
+      </style>
+      
+  </head>
+  <body>
+    <div class="content">
+      <h2>Edit Report</h2>
+      <form method="post">
+        {% csrf_token %}
+        <div class="form-column">
+          <div class="form-group">
+            {{ form.title.label_tag }} {{ form.title }}
+          </div>
+          <div class="form-group">
+            {{ form.activity_type.label_tag }} {{ form.activity_type }}
+          </div>
+          <div class="form-group">
+            {{ form.staff_achievement.label_tag }} {{ form.staff_achievement }}
+          </div>
+          <div class="form-group">
+            {{ form.venue.label_tag }} {{ form.venue }}
+          </div>
+          <div class="form-group">
+            {{ form.department.label_tag }} {{ form.department }}
+          </div>
+        </div>
+
+        <div class="form-column">
+          <div class="form-group">
+            {{ form.date.label_tag }} {{ form.date }}
+          </div>
+          <div class="form-group">
+            {{ form.time.label_tag }} {{ form.time }}
+          </div>
+          <div class="form-group">
+            {{ form.organizers.label_tag }} {{ form.organizers }}
+          </div>
+          <div class="form-group">
+            {{ form.participants.label_tag }} {{ form.participants }}
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit">Save Changes</button>
+          <a href="{% url 'template_view_reports' %}">Cancel</a>
+          <a href="{% url 'template_view_reports' %}" class="back-button"
+            >← Back to Reports List</a
+          >
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

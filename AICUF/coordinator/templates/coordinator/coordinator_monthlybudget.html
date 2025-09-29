@@ -1,0 +1,116 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AICUF</title>
+    <link rel="stylesheet" href="{% static 'coordinator/css/coordinator_monthlybudget.css' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet" />
+</head>
+
+
+<body>
+    <div class="background"></div>
+    <header class="header" style="padding-left: 10px;">
+        <div class="logo">
+            <a href="#">
+                <img src="{% static 'level0/images_homepage/Main_AICUF_LOGO.png' %}" alt="AICUF Logo" />
+            </a>
+        </div>
+        <div class="alogo">
+            <a href="https://www.sju.edu.in">
+                <img src="https://www.sju.edu.in/images/logo.webp" alt="SJU Logo">
+            </a>
+        </div>
+        <nav>
+            <p><b>ALL INDIAN CATHOLIC UNIVERSITY FEDERATION</b></p>
+
+
+
+        </nav>
+        <div class="hamburger" id="hamburger">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <div class="menu" id="menu">
+            
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div class="main">
+
+
+        <div class="content">
+            <div class="container">
+                <a href="{% url 'coordinator_homepage' %}" class="back-link"> ← Back to Homepage</a>
+                <h1>Total Monthly Budget</h1>
+                <form method="GET" class="search-form">
+                    <div class="filters">
+                        <label for="month">Select Month:</label>
+                        <select name="month" id="month" required>
+                            <option value="">--Select Month--</option>
+                            <option value="01">January</option>
+                            <option value="02">February</option>
+                            <option value="03">March</option>
+                            <option value="04">April</option>
+                            <option value="05">May</option>
+                            <option value="06">June</option>
+                            <option value="07">July</option>
+                            <option value="08">August</option>
+                            <option value="09">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+
+
+                        {% for month_num, month_name in months %}
+                        <option value="{{ month_num }}">{{ month_name }}</option>
+                        {% endfor %}
+                        </select>
+
+
+                        <label for="year">Select Year:</label>
+                        <input type="number" name="year" id="year" min="2000" max="2100" required>
+                    </div>
+                    <button type="submit">Search</button>
+                </form>
+
+
+                {% if events %}
+                <div class="budget-summary">
+                    <h2>Total Budget: ₹{{ total_monthly_budget }}</h2>
+                </div>
+
+
+                {% for event in events %}
+                <div class="event-container">
+                    <h3>{{ event.title }}</h3>
+                    <p><strong>Date:</strong> {{ event.event_date }}</p>
+                    <p><strong>Total Amount:</strong> ₹{{ event.total_amount }}</p>
+                </div>
+                {% endfor %}
+                {% else %}
+                <p>No events found for the selected month and year.</p>
+                {% endif %}
+            </div>
+
+
+        </div>
+    </div>
+    <script src="{% static 'coordinator/js/monthlybudget.js' %}"></script>
+
+</body>
+
+
+</html>

@@ -1,0 +1,204 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Reports</title>
+    <link
+    rel="stylesheet"
+    href="{% static 'council/css/view_reports.css' %}"
+  />
+
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <div class="background"></div>
+    <header class="header">
+        <div class="logo">
+            <a href="#">
+                <img src="{% static 'level0/images_homepage/Main_AICUF_LOGO.png' %}" alt="AICUF Logo" />            </a>
+        </div>
+        <div class="alogo">
+            <a href="https://www.sju.edu.in">
+                <img src="https://www.sju.edu.in/images/logo.webp" alt="SJU Logo">
+            </a>
+        </div>
+        <nav>
+            <!-- <a href="#">HOME</a>
+            <a href="#">ABOUT</a>
+            <div class="dropdown">
+                <button class="dropbtn">LOGIN</button>
+                <div class="dropdown-content">
+                    <a href="#section1">Student Login</a>
+                    <a href="#section2">Council Login</a>
+                    <a href="#section3">Coordinator Login</a>
+                    <a href="#section4">Admin Login</a>
+                </div>
+            </div>
+            <a href="#">CONTACT</a> -->
+            <p><b>ALL INDIAN CATHOLIC UNIVERSITY FEDERATION</b></p>
+        </nav>
+        <div class="hamburger" id="hamburger">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <div class="menu" id="menu">
+            <!-- <a href="#">HOME</a>
+            <a href="#">ABOUT</a>
+            <a href="#">OBJECTIVES</a>
+            <div class="dropdown">
+                <button class="dropbtn">LOGIN</button>
+                <div class="dropdown-content">
+                    <a href="#section1">Student Login</a>
+                    <a href="#section2">Council Login</a>
+                    <a href="#section3">Coordinator Login</a>
+                    <a href="#section4">Admin Login</a> -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div class="main">
+        <div class="hamburger-sidebar" onclick="toggleSidebar()">&#9776;</div>
+        <div class="side_options" id="sidebar">
+          <nav class="options">
+            <div class="option">
+              <a href="{% url 'eventreport' %}">EVENT REPORT</a>
+            </div>
+            <div class="option">
+              <a href="{% url 'eventreportlist' %}">EVENT REPORT LIST</a>
+            </div>
+            <div class="option">
+                <a href="{% url 'submit_report' %}">SJU NEWSLETTER FORMAT</a>
+              </div>
+            <div class="option">
+              <a href="{% url 'budgetinterface' %}" >BUDGET</a>
+            </div>
+            <div class="option">
+                <a href="{% url 'attendance' %}" >ATTENDANCE MARKING</a>
+            </div>
+            <div class="option">
+                <a href="{% url 'attendance_list' %}">ATTENDANCE RECORD</a>
+            </div>
+            <div class="option">
+                <a href="{% url 'generate_certificate' %}">GENERATING E-CERTIFICATE</a>
+            </div>
+            <div class="option">
+                <a href="{% url 'manage_claims' %}">ATTENDANCE APPROVAL</a>
+            </div>
+            <div class="option">
+                <a href="{% url 'council_logout' %}">LOGOUT</a>
+            </div>
+          </nav>
+        </div>
+
+
+
+        <div class="content">
+            <div class="container">
+                <a href="{% url 'councilhomepage' %}" class="back-link"> ← Back to Council Homepage</a>
+
+                <h2>Event Reports</h2>
+        
+                <form method="get">
+                    <input type="text" name="search" value="{{ search_query }}" placeholder="Search by title or date">
+                    <button type="submit">Search</button>
+                    <a href="{% url 'view_reports' %}" class="load-reports-btn">Load Reports</a>
+
+                </form>
+        
+                <table>
+                    <tr>
+                        <th>Title</th>
+                        <th>Activity Type</th>
+                        <th>Staff Achievement</th>  
+                        <th>Venue</th>
+                        <th>Department</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Organizers</th>
+                        <th>Participants</th>
+                        <th>Actions</th>
+                    </tr>
+                    {% for report in page_obj %}
+                    <tr>
+                        <td>{{ report.title }}</td>
+                        <td>{{ report.activity_type }}</td>
+                        <td>{{ report.staff_achievement }}</td>
+                        <td>{{ report.venue }}</td>
+                        <td>{{ report.department }}</td>
+                        <td>{{ report.date }}</td>
+                        <td>{{ report.time }}</td>
+                        <td>{{ report.organizers }}</td>
+                        <td>{{ report.participants }}</td>  
+                        <td>
+                            <a href="{% url 'edit_report' report.id %}" class="edit-btn">Edit</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+
+                {% if message %}
+                <p style="color: red; font-weight: bold;">{{ message }}</p>
+            {% endif %}
+        
+                <div class="pagination">
+                    {% if page_obj.has_previous %}
+                        <a href="?page=1">First</a>
+                        <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                    {% endif %}
+        
+                    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        
+                    {% if page_obj.has_next %}
+                        <a href="?page={{ page_obj.next_page_number }}">Next</a>
+                        <a href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+                    {% endif %}
+                </div>
+            </div>
+        
+    </div>
+    <script>
+        const dropdownButton = document.querySelector('.dropbtn');
+        const hamburger = document.getElementById('hamburger');
+        const menu = document.getElementById('menu');
+
+
+        dropdownButton.addEventListener('click', (e) => {
+            e.target.nextElementSibling.classList.toggle('show');
+        });
+
+
+        hamburger.addEventListener('click', () => {
+            menu.classList.toggle('show');
+            hamburger.classList.toggle('active');
+        });
+
+
+        window.addEventListener('click', (e) => {
+            if (!e.target.closest('.dropdown')) {
+                document.querySelectorAll('.dropdown-content').forEach(dropdown => {
+                    dropdown.classList.remove('show');
+                });
+            }
+        });
+
+
+        function printReports() {
+            window.print();
+        }
+
+
+
+        function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("show");
+}
+    </script>
+</body>
+</html>

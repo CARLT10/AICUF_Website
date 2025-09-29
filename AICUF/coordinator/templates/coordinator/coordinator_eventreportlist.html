@@ -1,0 +1,113 @@
+{% load static %}
+<!DOCTYPE html>   
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AICUF</title>
+    <link
+      rel="stylesheet"
+      href="{% static 'coordinator/css/coordinator_eventreportlist.css' %}"
+    />
+    <link
+      href="https://cdn.quilljs.com/1.3.6/quill.snow.css"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet" />
+  </head>
+
+  <body>
+    <div class="background"></div>
+    <header class="header" style="padding-left: 10px">
+      <div class="logo">
+        <a href="#">
+          <img src="{% static 'level0/images_homepage/Main_AICUF_LOGO.png' %}" alt="AICUF Logo" />
+
+        </a>
+      </div>
+      <div class="alogo">
+        <a href="https://www.sju.edu.in">
+          <img src="https://www.sju.edu.in/images/logo.webp" alt="SJU Logo" />
+        </a>
+      </div>
+      <nav>
+        <p><b>ALL INDIAN CATHOLIC UNIVERSITY FEDERATION</b></p>
+
+      </nav>
+      <div class="hamburger" id="hamburger">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+      <div class="menu" id="menu">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="main">
+      <div class="hamburger-sidebar" onclick="toggleSidebar()">&#9776;</div>
+        <div class="side_options" id="sidebar">
+          <nav class="options">
+           
+            <div class="option">
+              <a href="{% url 'coordinator_eventreportlist' %}">VIEW EVENT REPORT</a>
+            </div>
+            <div class="option">
+                <a href="{% url 'coordinator_report_template' %}">VIEW SJU NEWSLETTER FORMAT</a>
+              </div>
+              <div class="option">
+                <a href="{% url 'coordinator_student_list' %}">VIEW STUDENTS LIST</a>
+              </div>
+            <div class="option">
+              <a href="{% url 'coordinator_eventbudgetlist' %}" >VIEW EVENT BUDGET</a>
+            </div>
+            <div class="option">
+              <a href="{% url 'coordinator_monthlybudget' %}" >VIEW MONTHLY BUDGET</a>
+            </div>
+            <div class="option">
+                <a href="{% url 'coordinator_attendance_list' %}">ATTENDANCE RECORD</a>
+            </div>
+          </nav>
+        </div>
+
+      <div class="content">
+        <a href="{% url 'coordinator_homepage' %}" class="back-link"> ← Back to Homepage</a>
+
+        <form method="GET" action="{% url 'coordinator_eventreportlist' %}" style="text-align: center; margin-bottom: 20px;">
+          <input type="text" name="q" placeholder="Search by Event Name or Date (YYYY-MM-DD)" value="{{ request.GET.q }}" style="padding: 8px; width: 300px; border-radius: 5px; border: 1px solid #ccc;">
+          
+          <button type="submit" style="padding: 8px 16px; background-color: #2e8b57; color: white; border: none; border-radius: 5px; cursor: pointer;">Search</button>
+      
+          {% if request.GET.q %}
+              <a href="{% url 'coordinator_eventreportlist' %}" style="margin-left: 10px; background-color: red; color: white; padding: 8px 16px; text-decoration: none; border-radius: 5px;">Clear</a>
+          {% endif %}
+      </form>
+      
+      
+
+
+          <div class="container">
+              {% if reports %}
+                  {% for report in reports %}
+                      <div class="event-report">
+                          <!-- Display Mode -->
+                          <div id="view-mode-{{ report.id }}">
+                              <h2>{{ report.event_title }}</h2>
+                              <p><strong>Date:</strong> {{ report.event_date }}</p>
+                              <p>{{ report.event_report|linebreaksbr }}</p>
+                              
+                          </div>
+                      </div>
+                  {% endfor %}
+              {% else %}
+                  <p style="text-align: center;">No events found.</p>
+              {% endif %}
+          </div>
+      </div>
+    </div>
+    <script src="{% static 'council/js/eventreportlist.js' %}"></script>
+  </body>
+</html>

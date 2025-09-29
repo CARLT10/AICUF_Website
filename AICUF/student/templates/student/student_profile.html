@@ -1,0 +1,166 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AICUF</title>
+  <link rel="stylesheet" href="{%static 'student/css/student_profile.css' %}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet" />
+  <!-- required for student logout -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+</head>
+
+<body>  
+  <div class="background"></div>   
+  <header class="header">
+    <div class="logo">
+      <a href="#">
+        <img src="{% static 'level0/images_homepage/Main_AICUF_LOGO.png' %}" alt="AICUF Logo" />
+      </a>
+    </div>
+    <div class="alogo">
+      <a href="https://www.sju.edu.in">
+        <img src="https://www.sju.edu.in/images/logo.webp" alt="SJU Logo" />
+      </a>
+    </div>
+    <nav>
+      <!-- <a href="#">HOME</a>
+        <a href="#" onclick="navigateTo('/About/aboutpage.html')">ABOUT</a>
+        <div class="dropdown">
+          <button class="dropbtn">LOGIN</button>
+          <div class="dropdown-content">
+            <a href="#section1" onclick="navigateTo('./student_login.html')"
+              >Student Login</a
+            >
+            <a href="#section2">Council Login</a>
+            <a href="#section3">Coordinator Login</a>
+            <a href="#section4">Admin Login</a>
+          </div>
+        </div>
+        <a href="#" onclick="navigateTo('/contact.html')">CONTACT</a> -->
+      <p><b>ALL INDIAN CATHOLIC UNIVERSITY FEDERATION</b></p>
+    </nav>
+    <div class="hamburger" id="hamburger">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <div class="menu" id="menu">
+      <!-- <a href="#">HOME</a>
+        <a href="#" onclick="navigateTo('/About/aboutpage.html')">ABOUT</a>
+        <a href="#">OBJECTIVES</a>
+        <div class="dropdown">
+          <button class="dropbtn">LOGIN</button>
+          <div class="dropdown-content">
+            <a href="#section1" onclick="navigateTo('./student_login.html')"
+              >Student Login</a
+            >
+            <a href="#section2">Council Login</a>
+            <a href="#section3">Coordinator Login</a>
+            <a href="#section4">Admin Login</a> -->
+    </div>
+    </div>
+    </div>
+  </header>
+  <!-- <div class="info">
+        <h3>Announcements:</h3>
+        <div class="announcements-container">
+            <div class="announcements-scroller">
+                <span>Recent Notice 1 - Important information about upcoming events.</span>
+                <span>Recent Notice 2 - Registration for workshops is now open.</span>
+                <span>Recent Notice 3 - Check out the latest news on our website.</span>
+            </div>
+        </div>
+    </div> -->
+
+  <div class="main">
+    <div class="hamburger-sidebar" onclick="toggleSidebar()">&#9776;</div>
+    <div class="side_options" id="sidebar">
+      <nav class="options">
+        <div class="option">
+          <a href="{% url 'student_profile' %}" >PROFILE</a>
+        </div>
+        <div class="option"><a href="{% url 'student_event_history' %}">
+          EVENTS PARTICIPATED</a>
+        </div>
+        <div class="option">
+          <a href="{% url 'claim_attendance' %}">CLAIMING ATTENDANCE</a>
+        </div>
+        <div class="option">
+          <a href="{% url 'student_logout' %}" >LOGOUT</a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="content">
+      <div class="container">
+        <h3>Student Profile</h3>
+        <div class="profile">
+          <!-- Display Profile Picture -->
+          {% if student_details.profile_picture %}
+          <img src="{{ student_details.profile_picture.url }}" alt="Profile Picture" width="150" height="150" />
+          {% else %}
+          <p>No Profile Picture Uploaded</p>
+          {% endif %}
+        </div>
+
+        <table class="data-table">
+          <tbody>
+            <!-- Row 1 -->
+            <tr>
+              <th>Full Name:</th>
+              <td>{{ student_details.fullName }}</td>
+            </tr>
+            <tr>
+              <th>Register Number:</th>
+              <td>{{ student_details.register_number.register_number }}</td>
+            </tr>
+            <tr>
+              <th>Shift</th>
+              <td>{{ student_details.shifts }}</td>
+            </tr>
+            <tr>
+              <th>Course</th>
+              <td>{{ student_details.course }}</td>
+            </tr>
+            <tr>
+              <th>School</th>
+              <td>{{ student_details.department }}</td>
+            </tr>
+            <tr>
+              <th>Phone number:</th>
+              <td>{{ student_details.phoneNumber }}</td>
+            </tr>
+            <tr>
+              <th>Email</th>
+              <td>{{ student_details.email }}</td>
+            </tr>
+
+            <!-- Separator Row -->
+            <!-- <tr>
+              <td colspan="2" style="background-color: #d2b48c; height: 10px"></td>
+            </tr> -->
+            <!-- Row 2 -->
+            <tr>
+              <th>Date Of Birth:</th>
+              <td>{{ student_details.date_of_birth }}</td>
+            </tr>
+            <tr>
+              <th>Address</th>
+              <td>{{ student_details.address }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script src="{% static 'student/js/student_profile.js' %}"></script>
+</body>
+  
+</html>

@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AICUF</title>
+    <link rel="stylesheet" href="{% static 'coordinator/css/coordinator_homepage.css' %}">
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet" />
+</head>
+
+
+<body>
+    <div class="background"></div>
+    <header class="header" style="padding-left: 10px;">
+        <div class="logo">
+            <a href="#">
+                <img src="{% static 'level0/images_homepage/Main_AICUF_LOGO.png' %}" alt="AICUF Logo" />            </a>
+        </div>  
+        <div class="alogo">
+            <a href="https://www.sju.edu.in">
+                <img src="https://www.sju.edu.in/images/logo.webp" alt="SJU Logo">
+            </a>
+        </div>
+        <nav>
+            <!-- <a href="{% url 'dashboard' %}">HOME</a>
+            <a href="{% url 'aboutpage' %}" onclick="navigateTo('/About/aboutpage.html')">ABOUT</a>
+            <div class="dropdown">
+                <button class="dropbtn">LOGIN</button>
+                <div class="dropdown-content">
+                    <a href="{% url 'student_login' %}">Student Login</a>
+                    <a href="{% url 'councillogin' %}">Council Login</a>
+                    <a href="#section3">Coordinator Login</a>
+                    <a href="#section4">Admin Login</a>
+                </div>
+            </div>
+            <a href="{% url 'contact' %}">CONTACT</a> -->
+
+            <p><b>ALL INDIAN CATHOLIC UNIVERSITY FEDERATION</b></p>
+        </nav>
+        <div class="hamburger" id="hamburger">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <div class="menu" id="menu">
+            <!-- <a href="{% url 'dashboard' %}">HOME</a>
+            <a href="{% url 'aboutpage' %}">ABOUT</a>
+            <a href="{% url 'contact' %}">CONTACT</a>
+            <div class="dropdown">
+                <button class="dropbtn">LOGIN</button>
+                <div class="dropdown-content">
+                    <a href="{% url 'student_login' %}">Student Login</a>
+                    <a href="{% url 'councillogin' %}">Council Login</a>
+                    <a href="#section3">Coordinator Login</a>
+                    <a href="#section4">Admin Login</a> -->
+                </div>
+            </div>
+        </div>
+    </header>
+ 
+    <div class="main">
+        <div class="side_options"> <!-- the Brown Container -->
+            <nav class="options"> <!--the beige container -->
+                <div class="option"> <!--Each Option -->
+                    <a href="{% url 'coordinator_eventreportlist' %}"> VIEW EVENT REPORT</a>
+                </div>
+                <div class="option"> <!--Each Option -->
+                    <a href="{% url 'coordinator_report_template' %}"> VIEW REPORT TEMPLATE</a>
+                </div>
+                <div class="option"> <!--Each Option -->
+                    <a href="{% url 'coordinator_student_list' %}">STUDENT DETAILS</a>
+                </div>
+                <div class="option">
+                    <a href="{% url 'coordinator_eventbudgetlist' %}" >EVENT BUDGET LIST</a>
+                </div>
+                <div class="option">
+                    <a href="{% url 'coordinator_monthlybudget' %}">MONTHLY BUDGET LIST</a>
+                </div>
+                <div class="option">
+                    <a href="{% url 'coordinator_attendance_list' %}">ATTENDANCE RECORD</a>
+                </div>
+                <div class="option">
+                    <a href="{% url 'coordinator_logout' %}" >LOGOUT</a>
+                  </div>
+                
+            </nav>
+        </div>
+    </div>
+    <script src="{% static 'coordinator/js/coordinator_homepage.js' %}"></script>
+</body>
+
+
+</html>
+
+

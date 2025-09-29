@@ -1,0 +1,759 @@
+body {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    margin: 0;
+    background-color: #f0f0f0;
+    /* Fallback color if the image fails to load */
+    overflow-x: hidden;
+}
+  
+/* background img */
+.background {
+    position: fixed;
+    /* Use absolute instead of fixed for better compatibility */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://shorturl.at/qurOk');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    /* Optional: Keeps the background fixed while scrolling */
+    z-index: -1;
+    opacity: 0.75;
+    /* Adjust opacity as needed */
+
+}
+
+/* main header */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    background-color: var(--header-bg, rgb(255, 255, 255));
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    color: var(--header-text, #333);
+}
+
+.header a {
+    color: var(--header-text, #333);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.header a:hover {
+    color: #007BFF;
+}
+
+.header a:focus {
+    outline: 2px solid #007BFF;
+}
+
+
+
+/* logo */
+.logo img {
+    max-width: 100px;
+    height: auto;
+}
+
+
+@media screen and (max-width: 768px) { 
+    .alogo img {
+        margin-left: 0; /* Remove margin on smaller screens */
+    }
+}
+.alogo img {
+    max-width: 200px;
+    height: auto;
+    margin-left: 206px;
+}
+
+
+/* full screen content of home,about,contact ,login button */
+nav {
+    display: flex;
+    gap: 15px;
+    font-size: 30px;
+}
+
+
+nav a {
+    text-decoration: none;
+    color: rgb(107, 21, 21);
+    font-weight: 800;
+    padding: 5px 10px;
+    transition: color 0.3s ease;
+}
+
+
+nav a:hover {
+    color: #572110;
+}
+
+/* Base Styles */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: black;
+    padding: 10px 15px;
+    font-size: 16px;
+}
+
+/* Dropdown Button */
+.dropbtn {
+    background-color: #5d1320c8;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 15px;
+    font-size: 12.5px;
+    border: none;
+    cursor: pointer;
+}
+
+/* Dropdown Content (Hidden by Default) */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: white;
+    min-width: 200px;
+    /* Increased width */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+    border-radius: 5px;
+    padding: 10px 0;
+    /* Added padding */
+}
+
+.dropdown-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 14px;
+    /* Increased font size */
+    white-space: nowrap;
+    /* Prevent text wrapping */
+}
+
+button {
+    margin-bottom: 8px;
+}
+
+.dropdown-content a:hover {
+    background-color: #f1f1f1;
+}
+
+/* Show Dropdown on Hover (Desktop) */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* Responsive Design for Smaller Screens */
+@media (max-width: 768px) {
+    .dropdown-content {
+        position: static;
+        width: 100%;
+        box-shadow: none;
+    }
+
+    .dropdown-content a {
+        padding: 10px 20px;
+        /* Increased padding for mobile */
+    }
+}
+
+/* when responsive  */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 4px;
+}
+
+
+.hamburger div {
+    width: 25px;
+    height: 3px;
+    background-color: black;
+    transition: background-color 0.3s;
+}
+
+
+.hamburger.active div {
+    background-color: #572110;
+}
+
+/* it works for the hamburger alignment portion*/
+.menu {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    background-color: rgb(255 255 255 / 93%);
+    padding: 10px;
+    position: absolute;
+    top: 60px;
+    right: 10px;
+    z-index: 10;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+
+.menu a {
+    text-decoration: none;
+    color: black;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+
+.menu a:hover {
+    background-color: #f1f1f1;
+}
+
+/* Annuncements scrollportion */
+.info {
+    background-color: #0000009a;
+    color: beige;
+    padding: 10px;
+    text-align: center;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+
+.announcements-container {
+    width: 100%;
+    overflow: hidden;
+}
+
+
+.announcements-scroller {
+    display: inline-block;
+    padding-left: 100%;
+    animation: marquee 15s linear infinite;
+}
+
+
+.announcements-scroller span {
+    margin-right: 30px;
+    white-space: nowrap;
+}
+
+button:hover {
+    background-color: #50e750;
+
+}
+
+
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+
+.announcements-container:hover .announcements-scroller {
+    animation-play-state: paused;
+}
+
+
+@media (max-width: 768px) {
+    nav {
+        display: none;
+    }
+
+
+    .hamburger {
+        display: flex;
+    }
+
+
+    .menu {
+        display: none;
+    }
+
+
+    .menu.show {
+        display: flex;
+    }
+}
+
+
+
+/* Enhanced container for the slider */
+.slider-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px 40px; /* Top padding to prevent overlap */
+    margin-top: 20px; /*Adjust as needed to clear navbar + announcements*/
+    background: linear-gradient(135deg, #f8f3ed, #d0b49f, #8c5d3c);
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.1);
+    border-radius: 20px;
+}
+
+/* Slider wrapper */
+.slider {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    height: 450px; /* Fixed height */
+    overflow: hidden;
+    border-radius: 20px;
+    border: 3px solid #f5e9dc;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease;
+}
+
+/* Slides container */
+.slides {
+    display: flex;
+    transition: transform 0.6s ease-in-out;
+    height: 100%;
+}
+
+/* Slide images */
+.slides img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border-radius: 20px;
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Optional hover effect */
+.slides img:hover {
+    transform: scale(1.02);
+}
+
+/* Animate background */
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .slider-container {
+        padding: 40px 10px;
+        margin-top: 80px;
+    }
+
+    .slider {
+        max-width: 100%;
+        height: 250px;
+    }
+}
+
+/* styling for div of ignatius loyalaa */
+
+/* About Ignatius Loyola Section */
+.about-ignatius {
+    /* background-image: url('{% static "level0/images_homepage/ignatius_background.jpg" %}');  */
+    background-size: cover;
+    background-position: center;
+    padding: 60px 20px;
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin:20px;
+    border: 2px solid beige;
+    box-shadow: 0px 0px 15px beige;
+}
+
+.about-ignatius::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    height: auto; /* Change from 100% to auto */
+    z-index: 1;
+}
+
+
+
+.about-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.about-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.about-content p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.learn-more-btn {
+    display: inline-block;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: white;
+    background-color: #5d1320c8;
+    border: 2px solid white;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.learn-more-btn:hover {
+    background-color: white;
+    color: #5d1320c8;
+    border-color: #5d1320c8;
+    transform: translateY(-3px);
+}
+
+
+
+.contact-footer {
+    margin-top: 40px;
+    padding: 15px;
+    text-align: center;
+    background: rgba(228, 227, 227);
+    /* Semi-transparent */
+    backdrop-filter: blur(5px);
+    /* Modern glass effect */
+}
+
+/* stydling for social media icons */
+.social-media-icons {
+    display: flex;
+    gap: 15px;   /* Spacing between icons */
+    justify-content: center;
+    padding: 20px 0;
+}
+
+.icon {
+    display: inline-flex;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #fff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    font-size: 24px;
+    color: #fff;
+}
+
+.insta { background-color: #E1306C; }     /* Instagram Pink */
+.fb { background-color: #3b5998; }         /* Facebook Blue */
+.twitter { background-color: #1DA1F2; }    /* Twitter Blue */
+.linkedin { background-color: #0077B5; }   /* LinkedIn Blue */
+
+.icon:hover {
+    transform: scale(1.15);                 /* Smooth zoom effect */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.icon i {
+    transition: color 0.3s ease;
+}
+
+.icon:hover i {
+    color: #fff;
+}
+
+
+/* styling for copyrights */
+.footer {
+    background-color: #dda930;
+    color: #fff;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 14px;
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.footer p {
+    margin: 5px 0;
+    opacity: 0.8;
+}
+
+.footer p:nth-child(2) {
+    font-weight: bold;
+    opacity: 1;
+}
+
+
+
+/* Style the events section */
+/* Main container styling */
+/* .events-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 500px;
+    padding: 30px;
+}
+
+.events-section {
+    width: 80%;
+    max-width: 900px;
+    background: linear-gradient(135deg, #8B5E3B, #D2B48C); 
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.events-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #333;
+    text-transform: uppercase;
+}
+
+.events-slider-container {
+    overflow: hidden;
+    position: relative;
+}
+
+.events-slider {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.event {
+    min-width: 100%;
+    transition: opacity 0.5s ease-in-out;
+    opacity: 0;
+    display: none;
+}
+
+.event.active {
+    opacity: 1;
+    display: block;
+}
+
+.event-photo{
+    width:400px;
+}
+
+.event-photo img {
+    width: 100%;
+    max-height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-left: 50px;
+}
+
+.event-description {
+    min-height: 120px;
+    width:500px;
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-top: 10px;
+    margin-left: 70px;
+}
+
+.slider-buttons {
+    margin-top: 15px;
+}
+
+.slider-button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 18px;
+    border-radius: 50%;
+    transition: background 0.3s ease-in-out;
+}
+
+.slider-button:hover {
+    background-color: #0056b3;
+} */
+
+
+/* Container for the events section */
+.events-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 500px;
+    padding: 40px 20px;
+    /* background: linear-gradient(to bottom, #fffaf0, #f0e6d2);  */
+}
+/* Main event section */
+.events-section {
+    width: 90%;
+    max-width: 1000px;
+    background: linear-gradient(135deg, #8B4513, #D2B48C); /* Golden brown gradient */
+    padding: 30px 25px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    backdrop-filter: blur(8px);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+/* Event title */
+.events-title {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: #fff8dc;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Slider container */
+.events-slider-container {
+    overflow: hidden;
+    position: relative;
+    border-radius: 10px;
+}
+
+/* Slider track */
+.events-slider {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+/* Individual event */
+.event {
+    min-width: 100%;
+    transition: opacity 0.6s ease-in-out;
+    opacity: 0;
+    display: none;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 10px;
+}
+
+.event.active {
+    opacity: 1;
+    display: flex;
+}
+
+/* Event photo */
+.event-photo {
+    width: 400px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.event-photo img {
+    width: 100%;
+    max-height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.4s ease;
+}
+
+.event-photo img:hover {
+    transform: scale(1.03);
+}
+
+/* Event description */
+.event-description {
+    width: 500px;
+    min-height: 140px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: #fffbe0;
+    font-size: 16px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    line-height: 1.5;
+}
+
+/* Slider navigation buttons */
+.slider-buttons {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.slider-button {
+    background-color: #ffd700; /* Gold */
+    color: #4b2e15;
+    border: none;
+    padding: 12px 16px;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.slider-button:hover {
+    background-color: #ffcc00;
+    transform: scale(1.1);
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .event {
+        flex-direction: column;
+    }
+
+    .event-photo, .event-description {
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .events-title {
+        font-size: 24px;
+    }
+}

@@ -1,0 +1,151 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Submit Report</title>
+    <link rel="stylesheet" href="{% static 'council/css/report_template.css' %}" />
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+    <div class="background"></div>
+    <header class="header">
+        <div class="logo">
+            <a href="#">
+                <img src="{% static 'level0/images_homepage/Main_AICUF_LOGO.png' %}" alt="AICUF Logo" />            </a>
+        </div>
+        <div class="alogo">
+            <a href="https://www.sju.edu.in">
+                <img src="https://www.sju.edu.in/images/logo.webp" alt="SJU Logo">
+            </a>
+        </div>
+        <nav>
+            <!-- <a href="#">HOME</a>
+            <a href="#">ABOUT</a>
+            <div class="dropdown">
+                <button class="dropbtn">LOGIN</button>
+                <div class="dropdown-content">
+                    <a href="#section1">Student Login</a>
+                    <a href="#section2">Council Login</a>
+                    <a href="#section3">Coordinator Login</a>
+                    <a href="#section4">Admin Login</a>
+                </div>
+            </div>
+            <a href="#">CONTACT</a> -->
+            <p><b>ALL INDIAN CATHOLIC UNIVERSITY FEDERATION</b></p>
+        </nav>
+        <div class="hamburger" id="hamburger">
+            <div></div>
+            <div></div>
+            <div></div>         
+        </div>
+        <div class="menu" id="menu">
+            <!-- <a href="#">HOME</a>
+            <a href="#">ABOUT</a>
+            <a href="#">OBJECTIVES</a>
+            <div class="dropdown">
+                <button class="dropbtn">LOGIN</button>
+                <div class="dropdown-content">
+                    <a href="#section1">Student Login</a>
+                    <a href="#section2">Council Login</a>
+                    <a href="#section3">Coordinator Login</a>
+                    <a href="#section4">Admin Login</a>
+                </div>
+            </div> -->
+        </div>
+    </header>
+
+    <div class="main">
+        <div class="hamburger-sidebar" onclick="toggleSidebar()">&#9776;</div>
+        <div class="side_options" id="sidebar">
+            <nav class="options">
+                <div class="option">
+                    <a href="{% url 'eventreport' %}">EVENT REPORT</a>
+                </div>
+                <div class="option">
+                    <a href="{% url 'eventreportlist' %}">EVENT REPORT LIST</a>
+                </div>
+                <div class="option">
+                    <a href="{% url 'submit_report' %}">SJU NEWSLETTER FORMAT</a>
+                </div>
+                <div class="option">
+                    <a href="{% url 'budgetinterface' %}">BUDGET</a>
+                </div>
+                <div class="option">
+                    <a href="{% url 'attendance' %}">ATTENDANCE MARKING</a>
+                </div>
+                <div class="option">
+                    <a href="{% url 'attendance_list' %}">ATTENDANCE RECORD</a>
+                </div>
+                <div class="option">
+                    <a href="{% url 'generate_certificate' %}">GENERATING E-CERTIFICATE</a>
+                </div>
+                <div class="option">
+                    <a href="{% url 'manage_claims' %}">ATTENDANCE APPROVAL</a>
+                </div>
+                <div class="option">
+                    <a href="{% url 'council_logout' %}">LOGOUT</a>
+                </div>
+            </nav>
+        </div>
+
+
+
+
+        <div class="content">
+            <div class="container">
+                <a href="{% url 'councilhomepage' %}" class="back-link"> ← Back to Council Homepage</a>
+
+                <h2>SJU NEWSLETTER REPORT</h2>
+                <h5>note:Time should be added in HH:MM:SS</h5>
+
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit">Save Report</button>
+
+                </form>
+            </div>
+
+        </div>
+
+        <script>
+            const dropdownButton = document.querySelector('.dropbtn');
+            const hamburger = document.getElementById('hamburger');
+            const menu = document.getElementById('menu');
+
+
+            dropdownButton.addEventListener('click', (e) => {
+                e.target.nextElementSibling.classList.toggle('show');
+            });
+
+
+            hamburger.addEventListener('click', () => {
+                menu.classList.toggle('show');
+                hamburger.classList.toggle('active');
+            });
+
+
+            window.addEventListener('click', (e) => {
+                if (!e.target.closest('.dropdown')) {
+                    document.querySelectorAll('.dropdown-content').forEach(dropdown => {
+                        dropdown.classList.remove('show');
+                    });
+                }
+            });
+
+            
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("show");
+}
+
+
+        </script>
+</body>
+
+</html>

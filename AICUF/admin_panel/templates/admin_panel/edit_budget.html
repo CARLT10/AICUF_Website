@@ -1,0 +1,87 @@
+<!-- edit_budget.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Budget</title>
+    <style>
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <h1>Edit Budget</h1>
+
+    {% if messages %}
+        {% for message in messages %}
+            <script>alert("{{ message }}");</script>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <h3>Budget Items</h3>
+        <table id="budget-table" border="1">
+            <thead>
+                <tr>
+                    <th>Item No</th>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Amount</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody id="formset-body">
+                {{ formset.management_form }}
+                {% for form in formset %}
+                    <tr>
+                        {% for field in form.visible_fields %}
+                            <td>{{ field }}</td>
+                        {% endfor %}
+                        <td>
+                            {{ form.DELETE }}
+                            <button type="button" onclick="deleteRow(this)">Delete</button>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <br>
+        <button type="button" onclick="addRow()">+ Add Row</button>
+        <button type="submit">Save</button>
+    </form>
+
+    <!-- Hidden empty row template -->
+    <template id="empty-form-template">
+        <tr>
+            {% for field in formset.empty_form.visible_fields %}
+                <td>{{ field.as_widget }}</td>
+            {% endfor %}
+            <td>
+                {{ formset.empty_form.DELETE }}
+                <button type="button" onclick="deleteRow(this)">Delete</button>
+            </td>
+        </tr>
+    </template>
+
+    <script>
+        function addRow() {
+            const template = document.querySelector('#empty-form-template').innerHTML;
+            const formsetBody = document.getElementById('formset-body');
+            const totalForms = document.getElementById('id_form-TOTAL_FORMS');
+            const formIndex = parseInt(totalForms.value);
+
+            let newRow = template.replace(/__prefix__/g, formIndex);
+            formsetBody.insertAdjacentHTML('beforeend', newRow);
+            totalForms.value = formIndex + 1;
+        }
+
+        function deleteRow(btn) {
+            const row = btn.closest('tr');
+            const checkbox = row.querySelector('input[type="checkbox"]');
+            if (checkbox) checkbox.checked = true;
+            row.style.display = 'none';
+        }
+    </script>
+</body>
+</html>

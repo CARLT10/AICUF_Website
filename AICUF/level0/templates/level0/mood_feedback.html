@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feedback Mood Bar</title>
+    <link rel="stylesheet" href="{% static 'feedback/css/mood_feedback.css' %}">
+</head>
+<style>
+    .mood-box {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 25px;
+    text-align: center;
+    border-radius: 12px;
+    background: #f0f4ff;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.mood-box h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.emoji-buttons button {
+    font-size: 2rem;
+    margin: 0 10px;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.emoji-buttons button:hover {
+    transform: scale(1.2);
+}
+
+textarea {
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+</style>
+<body>
+<div class="mood-box">
+    <h3>How did you feel about our website or communication?</h3>
+    <form method="post">
+        {% csrf_token %}
+        <div class="emoji-buttons">
+            <button type="submit" name="mood" value="happy">😃</button>
+            <button type="submit" name="mood" value="neutral">😐</button>
+            <button type="submit" name="mood" value="sad">😞</button>
+        </div>
+        {{ form.comment }}
+    </form>
+</div>
+</body>
+</html>

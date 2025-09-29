@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Council</title>
+    <link rel="stylesheet" href="{% static 'admin_panel/css/manage_council.css' %}">
+</head>
+<body>
+     <!-- Sidebar Menu -->
+     <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+     <div class="sidebar" id="sidebar">
+       <div class="close-btn" onclick="toggleSidebar()">✖</div>
+       <a href="{% url 'admin_logout' %}">LOGOUT</a>
+       <a href="{% url 'stu_list2' %}">STUDENT MANAGEMENT</a>
+       <a href="{% url 'announcement_list' %}">ANNOUNCEMENTS MANAGEMENT</a>
+       <a href="{% url 'admin_event_reports' %}">REPORTS MANAGEMENT</a>
+       <a href="{% url 'budget_list' %}">EVENT BUDGET MANAGEMENT</a>
+       <a href="{% url 'template_view_reports' %}">SJU NEWSLETTER REPORTS MANAGEMENT</a>
+       <a href="{% url 'event_management' %}">EVENTS MANAGEMENT</a>
+       <a href="{% url 'manage_council' %}">MANAGE COUNCIL</a>
+       <a href="{% url 'manage_coordinators' %}">MANAGE CO-ORDINATORS</a>
+       <a href="{% url 'manage_team' %}">MANAGE TEAM CONTACT</a>
+       <a href="{% url 'feedback_list' %}">VIEW FEEDBACK</a>
+     </div>
+    
+    <div class="admin-container">
+        <a href="{% url 'admin_dashboard' %}" class="back-button"
+        >← Back to Dashboard</a
+      >
+        <h2>Manage Council Members</h2>
+        <form method="POST" enctype="multipart/form-data" class="add-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="add-btn">Add Member</button>
+        </form>
+        <hr>
+        <div class="council-list">
+            {% for member in members %}
+            <div class="council-card">
+                <img src="{{ member.photo.url }}" alt="{{ member.name }}">
+                <h4>{{ member.role }}</h4>
+                <p>{{ member.name }}</p>
+                <a href="{% url 'edit_council' member.pk %}" class="btn edit">Edit</a>
+                <form action="{% url 'delete_council' member.pk %}" method="POST">
+                    {% csrf_token %}
+                    <button type="submit" class="btn delete">Delete</button>
+                </form>
+            </div>
+            {% endfor %}
+            
+        </div>
+       
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('added') === 'true') {
+                alert("✅ Council member added successfully!");
+                window.history.replaceState({}, document.title, window.location.pathname); // clean URL
+            }
+            if (urlParams.get('deleted') === 'true') {
+                alert("🗑️ Council member deleted successfully!");
+                window.history.replaceState({}, document.title, window.location.pathname); // clean URL
+            }
+        });
+
+
+        function toggleSidebar() {
+        var sidebar = document.getElementById("sidebar");
+        if (sidebar.style.left === "-250px") {
+          sidebar.style.left = "0px";
+        } else {
+          sidebar.style.left = "-250px";
+        }
+      }
+    </script>
+    
+</body>
+</html>

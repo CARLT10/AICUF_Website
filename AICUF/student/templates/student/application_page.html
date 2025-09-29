@@ -1,0 +1,258 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AICUF</title>
+    <link rel="stylesheet" href="{%static 'student/css/application_page.css' %}" />
+  </head>
+  <body>
+    <div class="background"></div>
+    <header class="header">
+      <div class="logo">
+        <a href="#">
+          <img
+            src="https://aicuf.in/assets/images/aicuf.png"
+            alt="AICUF Logo"
+          />
+        </a>
+      </div>
+      <div class="alogo">
+        <a href="https://www.sju.edu.in">
+          <img src="https://www.sju.edu.in/images/logo.webp" alt="SJU Logo" />
+        </a>
+      </div>
+      <nav>
+        <a href="#">HOME</a>
+        <a href="#">ABOUT</a>
+        <div class="dropdown">
+          <button class="dropbtn">LOGIN</button>
+          <div class="dropdown-content">
+            <a href="#section1">Student Login</a>
+            <a href="#section2">Council Login</a>
+            <a href="#section3">Coordinator Login</a>
+            <a href="#section4">Admin Login</a>
+          </div>
+        </div>
+        <a href="#">CONTACT</a>
+      </nav>
+      <div class="hamburger" id="hamburger">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+      <div class="menu" id="menu">
+        <a href="#">HOME</a>
+        <a href="#">ABOUT</a>
+        <a href="#">OBJECTIVES</a>
+        <div class="dropdown">
+          <button class="dropbtn">LOGIN</button>
+          <div class="dropdown-content">
+            <a href="#section1">Student Login</a>
+            <a href="#section2">Council Login</a>
+            <a href="#section3">Coordinator Login</a>
+            <a href="#section4">Admin Login</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- <div class="info">
+        <h3>Announcements:</h3>
+        <div class="announcements-container">
+            <div class="announcements-scroller">
+                <span>Recent Notice 1 - Important information about upcoming events.</span>
+                <span>Recent Notice 2 - Registration for workshops is now open.</span>
+                <span>Recent Notice 3 - Check out the latest news on our website.</span>
+            </div>
+        </div>
+    </div> -->
+
+
+    <!-- Application form  -->
+    <!--  -->
+    <div class="container">
+      <div class="progress-steps">
+        <div class="step active">
+          <div class="step-number">1</div>
+          <div class="step-label">Personal Information</div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-label">College Details</div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-label">Declaration</div>
+        </div>
+      </div>
+
+
+      <form id="applicationForm" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-step active" id="personalStep">
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName" required />
+            <div class="error" id="fullNameError"></div>
+          </div>
+          <div class="form-group">
+            <label for="phoneNumber">Phone Number</label>
+            <input
+              type="tel"
+              id="phoneNumber"
+              name="phoneNumber"
+              placeholder="+91"
+              required
+            />
+            <div class="error" id="phoneNumberError"></div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required />
+            <div class="error" id="emailError"></div>
+          </div>
+          <div class="form-group">
+            <label>Date of Birth</label>
+            <div class="date-inputs">
+              <input
+                type="number"
+                id="day"
+                placeholder="DD"
+                min="1"
+                max="31"
+                required
+              />
+              <input
+                type="number"
+                id="month"
+                placeholder="MM"
+                min="1"
+                max="12"
+                required
+              />
+              <input
+                type="number"
+                id="year"
+                placeholder="YYYY"
+                min="1900"
+                max="2024"
+                required
+              />
+            </div>
+            <input type="hidden" name="date_of_birth" id="dob" />
+            <div class="error" id="dobError"></div>
+          </div>
+        </div>
+
+
+        <div class="form-step" id="collegeStep">
+          <div class="form-group">
+            <label for="registernumber">Register number</label>
+            <input type="text" id="registernumber" name="register_number" required />
+            <div class="error" id="courseError"></div>
+            <!-- This is needed -->
+          </div>
+          <div class="form-group">
+            <label for="course">Course</label>
+            <input type="text" id="course" name="course" placeholder="3BCAA , 2BCOMC" />
+            <div class="error" id="courseError"></div>
+            <!-- This is needed -->
+          </div>
+          <div class="form-group">
+            <label for="department">Department</label>
+            <input type="text" id="department" name="department" placeholder="SCIENCE ARTS COMMERCE" required />
+            <div class="error" id="departmentError"></div>
+            <!-- This is needed -->
+          </div>
+          <div class="form-group">
+            <label for="address">Address</label>
+            <input
+              type="text"
+              id="address"
+              name="address"
+              placeholder="Enter your address"
+              required
+            />
+            <div class="error" id="addressError"></div>
+            <!-- This is needed -->
+          </div>
+          <div class="form-group">
+            <label for="shifts">Shift(1st,2nd,3rd):</label>
+            <input
+              type="text"
+              id="shifts"
+              name="shifts"
+              placeholder="Enter you shift"
+              required
+            />
+            <div class="error" id="shiftsError"></div>
+            <!-- This is needed -->
+          </div>
+        </div>
+
+
+        <div class="form-step" id="declarationStep">
+          <div class="form-group">
+            <input type="checkbox" id="declaration" required />
+            <label for="declaration">I agree to the terms and conditions</label>
+          </div>
+
+
+          <h1>Declaration Form</h1>
+          <p>
+            Click the button below to download the declaration form in PDF
+            format. Then upload the signed form below.
+          </p>
+
+
+          <!-- Download Button -->
+          <a href="{% static 'pdfs/DeclarationForm.pdf' %}" download>
+            <button id="downloadBtn" class="download-btn" disabled data-pdf-url="{% static 'pdfs/DeclarationForm.pdf' %}">
+              Download PDF
+          </button></a>
+
+
+          <h3>Download the declaration form</h3>
+          <p>Upload the signed declaration form below(PDF only).</p>
+
+
+          <div>
+            <label for="declarationForm"></label>
+            <input type="file" id="declarationForm" name="declaration_form" accept=".pdf" />
+            <div class="image-preview" id="declarationFormPreview"></div>
+          </div>
+
+
+          <br>
+ 
+
+
+          <h1>Profile Picture</h1>
+          <div class="form-group">
+            <label for="profilePicture">Upload Profile Picture(size:2MB)</label>
+            <input type="file" id="profilePicture" name="profile_picture" accept="image/*" required />
+            <div id="profilePicturePreview"></div>
+          </div>
+        </div>
+
+
+        <div class="btn-group">
+          <button type="button" id="prevBtn" class="btn" disabled>
+            Previous
+          </button>
+          <button type="button" id="nextBtn" class="btn">Next</button>
+          <button
+            type="submit"
+            id="submitBtn"
+            class="btn"
+            style="display: none"
+          >
+            Submit
+          </button>
+        </div>
+      </form>
+    </div>
+    <script src="{% static 'student/js/application_page.js' %}"></script>
+  </body>
+</html>

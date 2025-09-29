@@ -1,0 +1,442 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AICUF</title>
+  <link rel="stylesheet" href="{% static 'level0/css/dashboard.css' %}" />
+  <!-- for social media styling -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'chatbot/css/chatbot.css' %}">
+
+
+</head>
+
+<body>
+  <div class="background"></div>
+  <header class="header">
+    <div class="logo">
+      <a href="{% url 'dashboard' %}">
+        <img src="{% static 'level0/images_homepage/Main_AICUF_LOGO.png' %}" alt="AICUF Logo" />
+      </a>
+    </div>
+    <div class="alogo">
+      <a href="https://www.sju.edu.in">
+        <img src="https://www.sju.edu.in/images/logo.webp" alt="SJU Logo" />
+      </a>
+    </div>
+    <nav>
+      <a href="{% url 'dashboard' %}">HOME</a>
+      <a href="{% url 'aboutpage' %}">ABOUT</a>
+      <div class="dropdown">
+        <button class="dropbtn">LOGIN</button>
+        <div class="dropdown-content">
+          <a href="{% url 'student_login' %}">Student Login</a>
+          <a href="{% url 'councillogin' %}">Council Login</a>
+          <a href="{% url 'coordinator_login' %}">Coordinator Login</a>
+          <a href="{% url 'admin_login' %}">Admin Login</a>
+        </div>
+      </div>
+      <a href="{% url 'contact' %}">CONTACT</a>
+    </nav>
+    <div class="hamburger" id="hamburger">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <div class="menu" id="menu">
+      <a href="{% url 'dashboard' %}">HOME</a>
+      <a href="{% url 'aboutpage' %}">ABOUT</a>
+      <a href="{% url 'contact' %}">CONTACT</a>
+      <div class="dropdown">
+        <button class="dropbtn">LOGIN</button>
+        <div class="dropdown-content">
+          <a href="{% url 'student_login' %}">Student Login</a>
+          <a href="{% url 'councillogin' %}">Council Login</a>
+          <a href="{% url 'coordinator_login' %}">Coordinator Login</a>
+          <a href="{% url 'admin_login' %}">Admin Login</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="info">
+    <h3>Announcements:</h3>
+    <div class="announcements-container">
+      <div class="announcements-scroller">
+        {% if announcements %}
+        {% for announcement in announcements %}
+        <span>{{ announcement.title }} - {{ announcement.content }}</span>
+        {% endfor %}
+        {% else %}
+        <span>No announcements available.</span>
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Floating Chatbot -->
+  <div id="chatbot-container">
+    <div id="chat-toggle-btn">💬</div>
+    <div id="chat-popup" style="display: none;">
+      <div id="chat-header">AICUF Chatbot</div>
+      <div id="chat-messages"></div>
+      <div id="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Type your question..." />
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- div for images -->
+  <div class="slider-container">
+    <div class="slider">
+      <div class="slides">
+        <img src="{% static 'level0/images_homepage/sliding_img_1.jpg' %}" alt="Photo 1" />
+        <img src="{% static 'level0/images_homepage/sliding_img_2.jpg' %}" alt="Photo 2" />
+        <img src="{% static 'level0/images_homepage/sliding_img_3.jpg' %}" alt="Photo 3" />
+        <img src="{% static 'level0/images_homepage/sliding_img_4.jpg' %}" alt="Photo 4" />
+        <img src="{% static 'level0/images_homepage/sliding_img_5.jpg' %}" alt="Photo 5" />
+      </div>
+    </div>
+  </div>
+
+  <!-- div for content about ignatius loyalaa -->
+  <div class="about-ignatius">
+    <div class="about-image">
+      <img src="{% static 'level0/images_homepage/Ignatius_loyola.jpeg' %}" alt="Ignatius Loyola" />
+    </div>
+    <div class="about-content">
+      <h2>About Ignatius Loyola</h2>
+      <p>
+        Saint Ignatius of Loyola (1491–1556) was a Spanish priest, theologian,
+        and the founder of the Society of Jesus, commonly known as the
+        Jesuits. Born in the Basque region of Spain, Ignatius underwent a
+        profound spiritual transformation after being injured in battle.
+        During his recovery, he read about the lives of saints and dedicated
+        himself to a life of service to God.
+      </p>
+      <p>
+        Ignatius developed the <strong>Spiritual Exercises</strong>, a set of
+        meditations and prayers designed to help individuals deepen their
+        relationship with God. His teachings emphasize self-reflection,
+        discernment, and finding God in all things. He believed in the
+        importance of education and established schools and universities
+        worldwide.
+      </p>
+      <p>
+        Today, Ignatius' legacy lives on through the Jesuit order, which
+        continues to promote education, social justice, and spiritual growth.
+        His motto, <em>"Ad Maiorem Dei Gloriam"</em> (For the Greater Glory of
+        God), inspires millions to live purposeful and faith-driven lives.
+      </p>
+    </div>
+  </div>
+
+<!-- 
+{% for event in events %}
+    <p>Event Title: {{ event.title }}</p>
+    <p>Event Description: {{ event.description }}</p>
+{% endfor %} -->
+
+
+<div class="events-container">
+  <div class="events-section">
+      <div class="events-header">
+          <h2 class="events-title">AICUF EVENTS</h2>
+      </div>
+
+      <div class="events-slider-container">
+          <div class="events-slider">
+              {% for event in events %}
+              <div class="event {% if forloop.first %}active{% endif %}">
+                  <div class="event-photo">
+                      <img src="{{ event.photo.url }}" alt="{{ event.title }}">
+                  </div>
+                  <div class="event-description">
+                      <h3>{{ event.title }}</h3>
+                      <p>{{ event.description }}</p>
+                  </div>
+              </div>
+              {% endfor %}
+          </div>
+      </div>
+
+      <div class="slider-buttons">
+          <button class="slider-button prev-btn">&#10094;</button>
+          <button class="slider-button next-btn">&#10095;</button>
+      </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <div class="contact-footer">
+    <h2>Contact</h2>
+    <p>
+      <strong>Address:</strong> St Josephs University, 36 LalBagh Road,
+      Bengaluru-560027, Karnataka, India
+    </p>
+
+    <p><strong>Phone: 0000000000 &nbsp;&nbsp;&nbsp; Email: aicuf@sju.edu.com </strong></p>
+
+    <!-- social media -->
+    <div class="social-media-icons">
+      <a href="https://www.instagram.com/aicuf_official" target="_blank" class="icon insta" aria-label="Instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://www.facebook.com/aicuf_official" target="_blank" class="icon fb" aria-label="Facebook">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+      <a href="https://twitter.com/aicuf_official" target="_blank" class="icon twitter" aria-label="Twitter">
+        <i class="fab fa-twitter"></i>
+      </a>
+      <a href="https://www.linkedin.com/company/aicuf_official" target="_blank" class="icon linkedin"
+        aria-label="LinkedIn">
+        <i class="fab fa-linkedin-in"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- footer for copyrights -->
+  <footer class="footer">
+    <p>&copy; 2025 AICUF. All Rights Reserved.</p>
+    <p>Designed and Developed with ❤️ by the AICUF Team.</p>
+    <p>
+      All content, images, and materials on this website are the property of AICUF unless otherwise stated.
+      Unauthorized use, reproduction, or distribution of any material without prior permission is strictly prohibited.
+    </p>
+  </footer>
+
+  <script src="{% static 'chatbot/js/chatbot.js' %}"></script>
+
+  <script>
+// document.addEventListener("DOMContentLoaded", function () {
+//       const announcements = document.querySelectorAll(".announcements-scroller span");
+//       console.log("Announcements Found:", announcements.length);
+
+//       announcements.forEach((announcement, index) => {
+//         console.log(`Announcement ${index + 1}:`, announcement.textContent);
+//       });
+
+
+//       const dropdownButton = document.querySelector(".dropbtn");
+//       const hamburger = document.getElementById("hamburger");
+//       const menu = document.getElementById("menu");
+
+//       dropdownButton.addEventListener("click", (e) => {
+//         e.target.nextElementSibling.classList.toggle("show-dropdown");
+//       });
+
+//       hamburger.addEventListener("click", () => {
+//         menu.classList.toggle("show");
+//         hamburger.classList.toggle("active");
+//       });
+
+//       window.addEventListener("click", (e) => {
+//         if (!e.target.closest(".dropdown")) {
+//           document.querySelectorAll(".dropdown-content").forEach((dropdown) => {
+//             dropdown.classList.remove("show-dropdown");
+//           });
+//         }
+//       });
+
+//       let currentSlide = 0;
+//       const slides = document.querySelector(".slides");
+//       const totalSlides = slides.children.length;
+
+//       const firstSlideClone = slides.children[0].cloneNode(true);
+//       slides.appendChild(firstSlideClone);
+
+//       function showNextSlide() {
+//         currentSlide = (currentSlide + 1) % (totalSlides + 1); 
+//         const offset = -currentSlide * 100;
+
+//         if (currentSlide === totalSlides) {
+//           slides.style.transition = "none"; n
+//           slides.style.transform = `translateX(0%)`;
+//           setTimeout(() => {
+//             currentSlide = 0;
+//             slides.style.transition = "transform 0.5s ease-in-out"; 
+//             slides.style.transform = `translateX(${-currentSlide * 100}%)`; 
+//           }, 0);
+//         } else {
+//           slides.style.transform = `translateX(${offset}%)`;
+//         }
+//       }
+
+//       setInterval(showNextSlide, 5000); 
+//       const events = document.querySelectorAll(".event");
+//       const prevBtn = document.querySelector(".prev-btn");
+//       const nextBtn = document.querySelector(".next-btn");
+//       let currentIndex = 0;
+
+//       function showEvent(index) {
+//         events.forEach((event, i) => {
+//           if (i === index) {
+//             event.classList.add("active");
+//             event.style.display = "flex";
+//           } else {
+//             event.classList.remove("active");
+//             event.style.display = "none";
+//           }
+//         });
+//       }
+
+//       showEvent(currentIndex);
+
+//       nextBtn.addEventListener("click", () => {
+//         currentIndex = (currentIndex + 1) % events.length;
+//         showEvent(currentIndex);
+//       });
+
+//       prevBtn.addEventListener("click", () => {
+//         currentIndex = (currentIndex - 1 + events.length) % events.length;
+//         showEvent(currentIndex);
+//       });
+
+//     });
+
+// let slider = document.getElementById("eventsSlider");
+//     let scrollAmount = 0;
+//     const scrollStep = slider.clientWidth; 
+//     function moveSlider(direction) {
+//         let maxScroll = slider.scrollWidth - slider.clientWidth;
+
+//         if (direction === 1) {
+//             if (scrollAmount < maxScroll) {
+//                 scrollAmount += scrollStep;
+//             }
+//         } else {
+//             if (scrollAmount > 0) {
+//                 scrollAmount -= scrollStep;
+//             }
+//         }
+//         slider.scrollTo({
+//             left: scrollAmount,
+//             behavior: "smooth"
+//         });
+//     }
+//   });
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const announcements = document.querySelectorAll(".announcements-scroller span");
+    console.log("Announcements Found:", announcements.length);
+
+    announcements.forEach((announcement, index) => {
+        console.log(`Announcement ${index + 1}:`, announcement.textContent);
+    });
+
+    // Dropdown button functionality
+    const dropdownButton = document.querySelector(".dropbtn");
+    if (dropdownButton) {
+        dropdownButton.addEventListener("click", (e) => {
+            e.target.nextElementSibling.classList.toggle("show-dropdown");
+        });
+    }
+
+    // Hamburger menu toggle
+    const hamburger = document.getElementById("hamburger");
+    const menu = document.getElementById("menu");
+    if (hamburger && menu) {
+        hamburger.addEventListener("click", () => {
+            menu.classList.toggle("show");
+            hamburger.classList.toggle("active");
+        });
+    }
+
+    // Close dropdown when clicking outside
+    window.addEventListener("click", (e) => {
+        if (!e.target.closest(".dropdown")) {
+            document.querySelectorAll(".dropdown-content").forEach((dropdown) => {
+                dropdown.classList.remove("show-dropdown");
+            });
+        }
+    });
+
+    // Image Slider for Banner
+    let currentSlide = 0;
+    const slides = document.querySelector(".slides");
+    if (slides) {
+        const totalSlides = slides.children.length;
+
+        // Clone the first slide and append it
+        const firstSlideClone = slides.children[0].cloneNode(true);
+        slides.appendChild(firstSlideClone);
+
+        function showNextSlide() {
+            currentSlide = (currentSlide + 1) % (totalSlides + 1);
+            const offset = -currentSlide * 100;
+
+            if (currentSlide === totalSlides) {
+                slides.style.transition = "none";
+                slides.style.transform = `translateX(0%)`;
+                setTimeout(() => {
+                    currentSlide = 0;
+                    slides.style.transition = "transform 0.5s ease-in-out";
+                    slides.style.transform = `translateX(${-currentSlide * 100}%)`;
+                }, 0);
+            } else {
+                slides.style.transform = `translateX(${offset}%)`;
+            }
+        }
+
+        setInterval(showNextSlide, 5000);
+    }
+
+    // Event Photo & Description Slider
+    let events = document.querySelectorAll(".event");
+    let prevBtn = document.querySelector(".prev-btn");
+    let nextBtn = document.querySelector(".next-btn");
+    let currentIndex = 0;
+
+    function showEvent(index) {
+        events.forEach((event, i) => {
+            event.classList.remove("active");
+            event.style.display = "none"; // Hide all events
+
+            if (i === index) {
+                event.classList.add("active");
+                event.style.display = "flex"; // Show only active event
+            }
+        });
+    }
+
+    if (events.length > 0) {
+        showEvent(currentIndex);
+
+        nextBtn.addEventListener("click", () => {
+            currentIndex = (currentIndex + 1) % events.length;
+            showEvent(currentIndex);
+        });
+
+        prevBtn.addEventListener("click", () => {
+            currentIndex = (currentIndex - 1 + events.length) % events.length;
+            showEvent(currentIndex);
+        });
+    }
+  });
+
+
+
+
+  </script>
+</body>
+
+</html>
