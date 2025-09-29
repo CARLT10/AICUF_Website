@@ -1,0 +1,29 @@
+# Python
+# Virtual environment
+myVenv/
+.venv/
+venv/
+env/
+
+# Byte-code and cache files
+_pycache_/
+*.pyc
+*.pyd
+*.pyo
+
+# IDEs
+# Visual Studio Code
+.vscode/
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Django Specific
+# Database
+db.sqlite3
+
+# Static and Media Files (User-uploaded files and compiled assets)
+/media/
+/static/
+/staticfiles/
